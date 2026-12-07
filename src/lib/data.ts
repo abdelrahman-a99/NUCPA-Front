@@ -162,19 +162,43 @@ export const PRIZES = {
   ],
 } as const;
 
-export const ABOUT_GALLERY = [
-  "/assets/about-gallery/1.jpg",
-  "/assets/about-gallery/2.jpg",
-  "/assets/about-gallery/3.jpeg",
-  "/assets/about-gallery/4.jpg",
-  "/assets/about-gallery/5.jpg",
-  "/assets/about-gallery/6.jpg",
-  "/assets/about-gallery/7.jpg",
-  "/assets/about-gallery/8.jpg",
-  "/assets/about-gallery/9.jpg",
-  "/assets/about-gallery/10.jpg",
-  "/assets/about-gallery/11.jpg",
-];
+export const ABOUT_GALLERY_YEARS = ["2025", "2026"] as const;
+export type AboutGalleryYear = (typeof ABOUT_GALLERY_YEARS)[number];
+
+export const ABOUT_GALLERY_BY_YEAR: Record<AboutGalleryYear, readonly string[]> = {
+  "2025": [
+    "/assets/about-gallery/1.jpg",
+    "/assets/about-gallery/2.jpg",
+    "/assets/about-gallery/3.jpeg",
+    "/assets/about-gallery/4.jpg",
+    "/assets/about-gallery/5.jpg",
+    "/assets/about-gallery/6.jpg",
+    "/assets/about-gallery/7.jpg",
+    "/assets/about-gallery/8.jpg",
+    "/assets/about-gallery/9.jpg",
+    "/assets/about-gallery/10.jpg",
+    "/assets/about-gallery/11.jpg",
+  ],
+  "2026": [
+    "/assets/about-gallery/2026/12.webp",
+    "/assets/about-gallery/2026/1.webp",
+    "/assets/about-gallery/2026/2.webp",
+    "/assets/about-gallery/2026/3.webp",
+    "/assets/about-gallery/2026/4.webp",
+    "/assets/about-gallery/2026/5.webp",
+    "/assets/about-gallery/2026/6.webp",
+    "/assets/about-gallery/2026/7.webp",
+    "/assets/about-gallery/2026/8.webp",
+    "/assets/about-gallery/2026/9.webp",
+    "/assets/about-gallery/2026/10.webp",
+    "/assets/about-gallery/2026/11.webp",
+    "/assets/about-gallery/2026/13.webp",
+    "/assets/about-gallery/2026/14.webp",
+    "/assets/about-gallery/2026/15.webp",
+  ],
+};
+
+export const ABOUT_GALLERY = ABOUT_GALLERY_BY_YEAR["2025"];
 
 export const SPONSORS = [
   "/assets/sponsers/Hayat.png",

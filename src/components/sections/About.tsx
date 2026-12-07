@@ -4,26 +4,42 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import SectionHeader from "@/components/ui/SectionHeader";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { STATS, ABOUT_GALLERY, SPONSORS } from "@/lib/data";
+import { cn } from "@/lib/cn";
+import {
+  STATS,
+  ABOUT_GALLERY_YEARS,
+  ABOUT_GALLERY_BY_YEAR,
+  type AboutGalleryYear,
+  SPONSORS,
+} from "@/lib/data";
 
 export default function About() {
+  const [selectedYear, setSelectedYear] = useState<AboutGalleryYear>("2026");
   const [currentSlide, setCurrentSlide] = useState(0);
+
+  const gallery = ABOUT_GALLERY_BY_YEAR[selectedYear];
+  const safeSlide = currentSlide % gallery.length;
 
   // Auto-play slider
   useEffect(() => {
     const timer = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % ABOUT_GALLERY.length);
+      setCurrentSlide((prev) => (prev + 1) % gallery.length);
     }, 4000);
     return () => clearInterval(timer);
-  }, []);
+  }, [selectedYear, gallery.length]);
+
+  const handleYearChange = (year: AboutGalleryYear) => {
+    setSelectedYear(year);
+    setCurrentSlide(0);
+  };
 
   const nextSlide = () => {
-    setCurrentSlide((prev) => (prev + 1) % ABOUT_GALLERY.length);
+    setCurrentSlide((prev) => (prev + 1) % gallery.length);
   };
 
   const prevSlide = () => {
     setCurrentSlide(
-      (prev) => (prev - 1 + ABOUT_GALLERY.length) % ABOUT_GALLERY.length
+      (prev) => (prev - 1 + gallery.length) % gallery.length
     );
   };
 
@@ -35,19 +51,38 @@ export default function About() {
           subtitle="NUCPA, Nile University Competitive Programming Arena, is the largest student-led national programming competition for Students in Egypt."
         />
 
-        <div className="mt-4 flex flex-wrap items-center justify-center gap-6 sm:gap-12">
-          <span className="px-8 sm:px-8 py-1.5 rounded-full bg-red text-white font-semibold text-sm sm:text-[16px] shadow-sm">
-            2025
-          </span>
-          <span className="text-sm sm:text-[16px] font-semibold tracking-wide text-ink">
-            COMING SOON
-          </span>
+        <div
+          role="tablist"
+          aria-label="NUCPA Gallery Year"
+          className="mt-4 flex flex-wrap items-center justify-center gap-4 sm:gap-8"
+        >
+          {ABOUT_GALLERY_YEARS.map((year) => {
+            const isActive = selectedYear === year;
+            return (
+              <button
+                key={year}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => handleYearChange(year)}
+                className={cn(
+                  "px-8 py-1.5 rounded-full font-semibold text-sm sm:text-[16px] tracking-wide transition-all duration-200 cursor-pointer",
+                  isActive
+                    ? "bg-red text-white shadow-sm"
+                    : "bg-transparent text-ink hover:bg-red/10 hover:text-red"
+                )}
+              >
+                {year}
+              </button>
+            );
+          })}
         </div>
 
         <div className="mt-4 grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
           {/* Gallery Slider */}
           <div className="lg:col-span-2 relative px-8 sm:px-12">
             <button
+              type="button"
               onClick={prevSlide}
               aria-label="Previous Slide"
               className="absolute left-0 sm:left-2 top-1/2 -translate-y-1/2 text-ink hover:text-teal transition z-10"
@@ -60,16 +95,18 @@ export default function About() {
 
               <div className="relative w-full h-full">
                 <Image
-                  src={ABOUT_GALLERY[currentSlide]}
-                  alt={`Gallery Image ${currentSlide + 1}`}
+                  src={gallery[safeSlide]}
+                  alt={`NUCPA ${selectedYear} Gallery Image ${safeSlide + 1}`}
                   fill
+                  sizes="(max-width: 1024px) 100vw, 66vw"
                   className="object-cover transition-opacity duration-500"
-                  priority={currentSlide === 0}
+                  priority={safeSlide === 0}
                 />
               </div>
             </div>
 
             <button
+              type="button"
               onClick={nextSlide}
               aria-label="Next Slide"
               className="absolute right-0 sm:right-2 top-1/2 -translate-y-1/2 text-ink hover:text-teal transition z-10"
