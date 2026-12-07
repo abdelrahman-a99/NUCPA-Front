@@ -16,17 +16,21 @@ import {
 export default function About() {
   const [selectedYear, setSelectedYear] = useState<AboutGalleryYear>("2026");
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
 
   const gallery = ABOUT_GALLERY_BY_YEAR[selectedYear];
   const safeSlide = currentSlide % gallery.length;
+  const prevIdx = (safeSlide - 1 + gallery.length) % gallery.length;
+  const nextIdx = (safeSlide + 1) % gallery.length;
 
-  // Auto-play slider
+  // Auto-play slider (resets full 4s timer after every manual change and pauses on hover)
   useEffect(() => {
-    const timer = setInterval(() => {
+    if (isPaused) return;
+    const timer = setTimeout(() => {
       setCurrentSlide((prev) => (prev + 1) % gallery.length);
     }, 4000);
-    return () => clearInterval(timer);
-  }, [selectedYear, gallery.length]);
+    return () => clearTimeout(timer);
+  }, [selectedYear, safeSlide, gallery.length, isPaused]);
 
   const handleYearChange = (year: AboutGalleryYear) => {
     setSelectedYear(year);
@@ -80,39 +84,84 @@ export default function About() {
 
         <div className="mt-4 grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
           {/* Gallery Slider */}
-          <div className="lg:col-span-2 relative px-8 sm:px-12">
-            <button
-              type="button"
-              onClick={prevSlide}
-              aria-label="Previous Slide"
-              className="absolute left-0 sm:left-2 top-1/2 -translate-y-1/2 text-ink hover:text-teal transition z-10"
-            >
-              <ChevronLeft size={32} className="sm:w-10 sm:h-10" strokeWidth={3} />
-            </button>
+          <div
+            className="lg:col-span-2"
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+          >
+            <div className="relative px-8 sm:px-12">
+              <button
+                type="button"
+                onClick={prevSlide}
+                aria-label="Previous Slide"
+                className="absolute left-0 sm:left-2 top-1/2 -translate-y-1/2 text-ink hover:text-teal transition z-10"
+              >
+                <ChevronLeft size={32} className="sm:w-10 sm:h-10" strokeWidth={3} />
+              </button>
 
-            <div className="relative bg-white border border-line rounded-xl2 shadow-soft overflow-hidden group aspect-video">
-              <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(56,177,192,.08),rgba(255,77,92,.05))]" />
+              <div className="relative bg-white border border-line rounded-xl2 shadow-soft overflow-hidden group aspect-video">
+                <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(56,177,192,.08),rgba(255,77,92,.05))]" />
 
-              <div className="relative w-full h-full">
-                <Image
-                  src={gallery[safeSlide]}
-                  alt={`NUCPA ${selectedYear} Gallery Image ${safeSlide + 1}`}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 66vw"
-                  className="object-cover transition-opacity duration-500"
-                  priority={safeSlide === 0}
-                />
+                <div className="relative w-full h-full">
+                  {gallery.map((src, index) => {
+                    const isCurrent = index === safeSlide;
+                    const isAdjacent = index === prevIdx || index === nextIdx;
+                    if (!isCurrent && !isAdjacent) return null;
+
+                    return (
+                      <Image
+                        key={`${selectedYear}-${src}`}
+                        src={src}
+                        alt={`NUCPA ${selectedYear} Gallery Image ${index + 1}`}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 66vw"
+                        unoptimized={src.endsWith(".webp")}
+                        priority={isCurrent}
+                        className={cn(
+                          "object-cover transition-opacity duration-500",
+                          isCurrent ? "opacity-100 z-[2]" : "opacity-0 z-[1] pointer-events-none"
+                        )}
+                      />
+                    );
+                  })}
+                </div>
+
+                <div className="absolute bottom-3 right-3 z-10 rounded-full bg-ink/70 px-3 py-1 text-xs font-semibold text-white backdrop-blur-sm">
+                  {safeSlide + 1} / {gallery.length}
+                </div>
               </div>
+
+              <button
+                type="button"
+                onClick={nextSlide}
+                aria-label="Next Slide"
+                className="absolute right-0 sm:right-2 top-1/2 -translate-y-1/2 text-ink hover:text-teal transition z-10"
+              >
+                <ChevronRight size={32} className="sm:w-10 sm:h-10" strokeWidth={3} />
+              </button>
             </div>
 
-            <button
-              type="button"
-              onClick={nextSlide}
-              aria-label="Next Slide"
-              className="absolute right-0 sm:right-2 top-1/2 -translate-y-1/2 text-ink hover:text-teal transition z-10"
-            >
-              <ChevronRight size={32} className="sm:w-10 sm:h-10" strokeWidth={3} />
-            </button>
+            {/* Slide Indicator Dots */}
+            <div className="mt-3 flex items-center justify-center gap-1.5">
+              {gallery.map((src, index) => {
+                const isActive = index === safeSlide;
+                return (
+                  <button
+                    key={`dot-${selectedYear}-${src}`}
+                    type="button"
+                    onClick={() => setCurrentSlide(index)}
+                    aria-label={`Go to photo ${index + 1} of ${gallery.length}`}
+                    aria-current={isActive ? "true" : undefined}
+                    className={cn(
+                      "h-2 rounded-full transition-all duration-200",
+                      isActive
+                        ? "w-6 bg-red"
+                        : "w-2 bg-ink/25 hover:bg-teal"
+                    )}
+                  />
+                );
+              })}
+            </div>
           </div>
 
           {/* Stats */}
