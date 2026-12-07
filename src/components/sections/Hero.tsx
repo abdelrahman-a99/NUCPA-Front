@@ -5,23 +5,47 @@ import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import PixelButton from "@/components/ui/PixelButton";
-import { EVENT_DATE_ISO } from "@/lib/site";
+import { TIMELINE_ITEMS } from "@/lib/data";
+import {
+  REGISTRATION_CLOSE_ISO,
+  REGISTRATION_OPEN_ISO,
+  getNextTimelineStage,
+  getScheduledRegistrationState,
+  type RegistrationScheduleState,
+} from "@/lib/site";
 import { useGoogleLogin } from "@/hooks/useGoogleLogin";
 
 function pad2(n: number) {
   return n.toString().padStart(2, "0");
 }
 
-function useCountdown(targetISO: string) {
-  const target = useMemo(() => new Date(targetISO).getTime(), [targetISO]);
-  const [diffMs, setDiffMs] = useState(0);
+interface BackendRegistrationStatus {
+  registration_open: boolean;
+  registration_state?: RegistrationScheduleState;
+  auto_registration_schedule?: boolean;
+  registration_open_at?: string | null;
+  registration_close_at?: string | null;
+}
+
+function useNextStageCountdown() {
+  const [nowMs, setNowMs] = useState<number | null>(null);
 
   useEffect(() => {
-    const tick = () => setDiffMs(Math.max(0, target - Date.now()));
+    const tick = () => setNowMs(Date.now());
     tick();
     const t = setInterval(tick, 1000);
     return () => clearInterval(t);
-  }, [target]);
+  }, []);
+
+  const nextStage = useMemo(() => {
+    if (nowMs === null) return TIMELINE_ITEMS[0];
+    return getNextTimelineStage(nowMs);
+  }, [nowMs]);
+
+  const diffMs = useMemo(() => {
+    if (nowMs === null || !nextStage) return 0;
+    return Math.max(0, new Date(nextStage.isoDate).getTime() - nowMs);
+  }, [nowMs, nextStage]);
 
   const totalSeconds = Math.floor(diffMs / 1000);
   const days = Math.floor(totalSeconds / (3600 * 24));
@@ -29,12 +53,42 @@ function useCountdown(targetISO: string) {
   const minutes = Math.floor((totalSeconds % 3600) / 60);
   const seconds = totalSeconds % 60;
 
-  return { days, hours, minutes, seconds };
+  return { nowMs, nextStage, days, hours, minutes, seconds };
 }
 
 export default function Hero() {
-  const { days, hours, minutes, seconds } = useCountdown(EVENT_DATE_ISO);
+  const { nowMs, nextStage, days, hours, minutes, seconds } = useNextStageCountdown();
+  const [backendStatus, setBackendStatus] = useState<BackendRegistrationStatus | null>(null);
   const router = useRouter();
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/registration/status")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (active && data && typeof data.registration_open === "boolean") {
+          setBackendStatus(data);
+        }
+      })
+      .catch(() => {
+        // Fallback to local timeline schedule
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const registrationState: RegistrationScheduleState = useMemo(() => {
+    if (backendStatus && backendStatus.auto_registration_schedule === false) {
+      return backendStatus.registration_open ? "open" : "closed";
+    }
+    const openIso = backendStatus?.registration_open_at || REGISTRATION_OPEN_ISO;
+    const closeIso = backendStatus?.registration_close_at || REGISTRATION_CLOSE_ISO;
+    if (nowMs === null) {
+      return backendStatus?.registration_state ?? "upcoming";
+    }
+    return getScheduledRegistrationState(nowMs, openIso, closeIso);
+  }, [backendStatus, nowMs]);
 
   const handleLoginSuccess = useMemo(() => {
     return () => router.push("/registration");
@@ -43,6 +97,22 @@ export default function Hero() {
   const { login, isLoading } = useGoogleLogin({
     onSuccess: handleLoginSuccess,
   });
+
+  const handlePrimaryAction = () => {
+    if (registrationState === "upcoming") {
+      router.push("/registration-closed");
+      return;
+    }
+    login();
+  };
+
+  const primaryLabel = isLoading
+    ? "OPENING..."
+    : registrationState === "upcoming"
+      ? "OPENS DEC 15"
+      : registrationState === "closed"
+        ? "TEAM PORTAL"
+        : "REGISTER NOW";
 
   return (
     <section id="home">
@@ -63,8 +133,8 @@ export default function Hero() {
             </p>
 
             <div className="mt-6 flex flex-wrap gap-4">
-              <PixelButton onClick={() => login()} variant="primary">
-                {isLoading ? "OPENING..." : "REGISTER NOW"}
+              <PixelButton onClick={handlePrimaryAction} variant="primary">
+                {primaryLabel}
               </PixelButton>
               <PixelButton href="#about" variant="outline-red">
                 LEARN MORE
@@ -86,8 +156,14 @@ export default function Hero() {
 
         <div className="text-center">
           <p className="text-xs sm:text-xl font-semibold">
-            NUCPA will take place on{" "}
-            <span className="font-bold">APRIL 17TH 2026</span>
+            {nextStage ? (
+              <>
+                {nextStage.countdownText}{" "}
+                <span className="font-bold">{nextStage.date.toUpperCase()}</span>
+              </>
+            ) : (
+              <span className="font-bold">NUCPA 2027 HAS CONCLUDED</span>
+            )}
           </p>
 
           <div className="mt-4 flex items-center justify-center gap-8 sm:gap-24">

@@ -1,4 +1,9 @@
 import { NextResponse } from "next/server";
+import {
+    REGISTRATION_CLOSE_ISO,
+    REGISTRATION_OPEN_ISO,
+    getScheduledRegistrationState,
+} from "@/lib/site";
 
 function backendBase() {
     if (process.env.NODE_ENV === "development") {
@@ -16,8 +21,16 @@ export async function GET() {
         return NextResponse.json(data, { status: res.status });
     } catch (error: any) {
         console.error("[Registration Status API] Error:", error.message || error);
+        const scheduledState = getScheduledRegistrationState();
         return NextResponse.json(
-            { error: "Backend connection failed", registration_open: true },
+            {
+                error: "Backend connection failed",
+                registration_open: scheduledState === "open",
+                registration_state: scheduledState,
+                auto_registration_schedule: true,
+                registration_open_at: REGISTRATION_OPEN_ISO,
+                registration_close_at: REGISTRATION_CLOSE_ISO,
+            },
             { status: 502 }
         );
     }

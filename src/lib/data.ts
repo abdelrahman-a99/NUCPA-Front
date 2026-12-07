@@ -76,13 +76,51 @@ export const CARDS = [
 ] as const;
 
 export const TIMELINE_ITEMS = [
-  { title: "Applications Open", date: "January 14th, 2026" },
-  { title: "Applications Close", date: "February 10th, 2026" },
-  { title: "First Stage (Online)", date: "February 14th, 2026" },
-  { title: "Qualified Teams", date: "March 1st, 2026" },
-  { title: "Last Call for Volunteers", date: "April 1st, 2026" },
-  { title: "Final Stage (Offline)", date: "April 17th, 2026" },
+  {
+    key: "applications-open",
+    title: "Applications Open",
+    date: "December 15th, 2026",
+    isoDate: "2026-12-15T00:00:00+02:00",
+    countdownText: "Applications open on",
+  },
+  {
+    key: "applications-close",
+    title: "Applications Close",
+    date: "February 2nd, 2027",
+    isoDate: "2027-02-02T23:59:59+02:00",
+    countdownText: "Applications close on",
+  },
+  {
+    key: "first-stage",
+    title: "First Stage (Online)",
+    date: "February 6th, 2027",
+    isoDate: "2027-02-06T00:00:00+02:00",
+    countdownText: "First Stage (Online) takes place on",
+  },
+  {
+    key: "qualified-teams",
+    title: "Qualified Teams",
+    date: "March 13th, 2027",
+    isoDate: "2027-03-13T00:00:00+02:00",
+    countdownText: "Qualified Teams announced on",
+  },
+  {
+    key: "last-call-volunteers",
+    title: "Last Call for Volunteers",
+    date: "April 1st, 2027",
+    isoDate: "2027-04-01T23:59:59+02:00",
+    countdownText: "Last Call for Volunteers on",
+  },
+  {
+    key: "final-stage",
+    title: "Final Stage (Offline)",
+    date: "April 16th, 2027",
+    isoDate: "2027-04-16T09:00:00+02:00",
+    countdownText: "Final Stage (Offline) takes place on",
+  },
 ] as const;
+
+export type TimelineItem = (typeof TIMELINE_ITEMS)[number];
 
 export const AWARD_TABS = [
   { key: "top10", label: "Top 10 Teams" },

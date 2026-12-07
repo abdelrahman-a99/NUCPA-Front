@@ -10,6 +10,7 @@ import { useRegistration } from "@/hooks/useRegistration";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import ConfirmationModal from "@/components/ui/ConfirmationModal";
+import { getScheduledRegistrationState } from "@/lib/site";
 
 
 export default function RegistrationPage() {
@@ -24,19 +25,28 @@ export default function RegistrationPage() {
   const router = useRouter();
   const isLoggedIn = phase !== "idle" && phase !== "checking" && phase !== "error";
 
-  // Check if registration is closed and redirect non-team users
+  // Check if registration is closed/upcoming and redirect accordingly
   useEffect(() => {
     async function checkRegistrationStatus() {
       try {
         const res = await fetch("/api/registration/status");
-        if (res.ok) {
-          const data = await res.json();
-          if (!data.registration_open && phase === "noTeam") {
+        const data = await res.json().catch(() => null);
+        if (data && typeof data.registration_open === "boolean") {
+          const isUpcoming = data.registration_state === "upcoming";
+          if (!data.registration_open && (phase === "noTeam" || (isUpcoming && phase === "idle"))) {
             router.replace("/registration-closed");
           }
+          return;
         }
       } catch (e) {
-        // If status check fails, allow access (fail-open)
+        // Fallback to automatic schedule below
+      }
+
+      const scheduledState = getScheduledRegistrationState();
+      if (scheduledState === "upcoming" && (phase === "idle" || phase === "noTeam")) {
+        router.replace("/registration-closed");
+      } else if (scheduledState === "closed" && phase === "noTeam") {
+        router.replace("/registration-closed");
       }
     }
     checkRegistrationStatus();
