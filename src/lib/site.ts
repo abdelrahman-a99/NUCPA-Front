@@ -1,3 +1,5 @@
+import { TIMELINE_ITEMS, type TimelineItem } from "@/lib/data";
+
 export const NAV_ITEMS = [
   { label: "HOME", href: "#home" },
   { label: "SCOREBOARD", href: "/scoreboard" },
@@ -6,5 +8,38 @@ export const NAV_ITEMS = [
   { label: "CONTACT US", href: "#contact" },
 ] as const;
 
-// Put your real event date here:
-export const EVENT_DATE_ISO = "2026-04-17T09:00:00+02:00"; // Cairo time, 17 Apr, 9:00 AM (Finals)
+export const REGISTRATION_OPEN_ISO = TIMELINE_ITEMS[0].isoDate;
+export const REGISTRATION_CLOSE_ISO = TIMELINE_ITEMS[1].isoDate;
+export const EVENT_DATE_ISO = TIMELINE_ITEMS[TIMELINE_ITEMS.length - 1].isoDate;
+
+export type RegistrationScheduleState = "upcoming" | "open" | "closed";
+
+export function getNextTimelineStage(nowMs: number = Date.now()): TimelineItem | null {
+  for (const item of TIMELINE_ITEMS) {
+    if (new Date(item.isoDate).getTime() > nowMs) {
+      return item;
+    }
+  }
+  return null;
+}
+
+export function getScheduledRegistrationState(
+  nowMs: number = Date.now(),
+  openIso: string = REGISTRATION_OPEN_ISO,
+  closeIso: string = REGISTRATION_CLOSE_ISO
+): RegistrationScheduleState {
+  const openMs = new Date(openIso).getTime();
+  const closeMs = new Date(closeIso).getTime();
+
+  if (nowMs < openMs) return "upcoming";
+  if (nowMs > closeMs) return "closed";
+  return "open";
+}
+
+export function isWithinRegistrationWindow(
+  nowMs: number = Date.now(),
+  openIso: string = REGISTRATION_OPEN_ISO,
+  closeIso: string = REGISTRATION_CLOSE_ISO
+): boolean {
+  return getScheduledRegistrationState(nowMs, openIso, closeIso) === "open";
+}

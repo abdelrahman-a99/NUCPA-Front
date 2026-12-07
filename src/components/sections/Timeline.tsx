@@ -1,8 +1,18 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import { cn } from "@/lib/cn";
 import { TIMELINE_ITEMS } from "@/lib/data";
 
 export default function Timeline() {
-  const currentDate = new Date();
+  const [nowMs, setNowMs] = useState<number | null>(null);
+
+  useEffect(() => {
+    const tick = () => setNowMs(Date.now());
+    tick();
+    const timer = setInterval(tick, 60_000);
+    return () => clearInterval(timer);
+  }, []);
 
   const n = TIMELINE_ITEMS.length;
   // Center of first dot: 1/(2n), Center of last dot: (2n-1)/(2n). Width = (n-1)/n. LeftOffset = 1/(2n).
@@ -26,10 +36,8 @@ export default function Timeline() {
 
           <div className="grid grid-cols-1 sm:grid-cols-6 gap-12 sm:gap-0">
             {TIMELINE_ITEMS.map((it, idx) => {
-              const cleanDate = it.date.replace(/(st|nd|rd|th),/g, ",");
-              const itemDate = new Date(cleanDate);
-
-              const isPast = itemDate < currentDate;
+              const itemMs = new Date(it.isoDate).getTime();
+              const isPast = nowMs !== null && itemMs <= nowMs;
               const isEven = idx % 2 === 0;
               const isLast = idx === TIMELINE_ITEMS.length - 1;
 
