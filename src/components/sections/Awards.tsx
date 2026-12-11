@@ -24,7 +24,19 @@ export default function Awards() {
   return (
     <section>
       <div className="container-max py-16">
-        <p className="font-pixel text-[14px] lg:text-[20px] text-red px-4 lg:px-0">COMPETITION AWARDS</p>
+        <div className="px-4 lg:px-0 mb-6 flex flex-col gap-2">
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+            <p className="font-pixel text-[14px] lg:text-[20px] text-red">
+              COMPETITION AWARDS
+            </p>
+            <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-teal-bright/10 border border-teal-bright/40 font-pixel text-[10px] sm:text-xs text-teal tracking-wide">
+              30,000 EGP PRIZE POOL &amp; GIFTS
+            </span>
+          </div>
+          <p className="text-xs sm:text-sm text-muted font-medium">
+            Final prize distribution &amp; winning teams are decided after judging on contest day.
+          </p>
+        </div>
 
         <div className="grid grid-cols-2 lg:grid-cols-3 gap-0 lg:gap-8 items-center">
           <div className="space-y-3 lg:space-y-6 px-4 lg:px-0">
@@ -49,12 +61,13 @@ export default function Awards() {
 
           <div className="lg:col-span-2">
             <div className="relative flex flex-col items-center justify-center py-12">
-              <h3 className="font-pixel text-xs sm:text-3xl mb-8">{prize.title}</h3>
+              <h3 className="font-pixel text-xs sm:text-3xl mb-8 text-center">{prize.title}</h3>
 
               <div className="flex items-center">
                 {/* Prev Arrow */}
                 {currentPrizes.length > 1 && (
                   <button
+                    type="button"
                     onClick={() =>
                       setIdx(
                         (p) => (p - 1 + currentPrizes.length) % currentPrizes.length
@@ -85,6 +98,7 @@ export default function Awards() {
                 {/* Next Arrow */}
                 {currentPrizes.length > 1 && (
                   <button
+                    type="button"
                     onClick={() => setIdx((p) => (p + 1) % currentPrizes.length)}
                     className="text-ink hover:text-teal transition-transform hover:scale-110"
                     aria-label="Next Prize"
@@ -94,9 +108,32 @@ export default function Awards() {
                 )}
               </div>
 
-              <p className="mt-8 font-pixel text-[10px] sm:text-lg">
+              <p className="mt-8 font-pixel text-[10px] sm:text-lg text-center px-2">
                 {prize.caption}
               </p>
+
+              {currentPrizes.length > 1 && (
+                <div className="mt-5 flex items-center justify-center gap-2">
+                  {currentPrizes.map((item, i) => {
+                    const isActive = i === idx;
+                    return (
+                      <button
+                        key={item.title}
+                        type="button"
+                        onClick={() => setIdx(i)}
+                        aria-label={`View ${item.title}`}
+                        aria-current={isActive ? "true" : undefined}
+                        className={cn(
+                          "h-2 rounded-full transition-all duration-200",
+                          isActive
+                            ? "w-6 bg-red"
+                            : "w-2 bg-ink/25 hover:bg-teal"
+                        )}
+                      />
+                    );
+                  })}
+                </div>
+              )}
             </div>
           </div>
         </div>

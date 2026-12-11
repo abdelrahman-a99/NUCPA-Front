@@ -10,7 +10,7 @@ export const CARDS = [
   {
     key: "format",
     title: "CONTEST FORMAT & JUDGING",
-    body: "NUCPA 2026 is held in two stages. The online qualification round takes place on Saturday, February 14th, 2026, and is free to participate. Ranking follows ICPC-style rules; teams are ranked by the number of solved problems, then by penalty time (the total summation of the minutes of accepted submissions plus 20 minutes for each wrong attempt before acceptance). Qualified teams advance to the onsite final round on Friday, April 17th, 2026, which follows the same judging rules.",
+    body: "NUCPA 2027 is held in two stages. The online qualification round takes place on Saturday, February 6th, 2027, and is free to participate. Ranking follows ICPC-style rules; teams are ranked by the number of solved problems, then by penalty time (the total summation of the minutes of accepted submissions plus 20 minutes for each wrong attempt before acceptance). Qualified teams advance to the onsite final round on Friday, April 16th, 2027, which follows the same judging rules.",
     tone: "teal",
   },
   {
@@ -22,13 +22,13 @@ export const CARDS = [
   {
     key: "prizes",
     title: "ONSITE CONTEST PRIZES & SPECIAL AWARDS",
-    body: "NUCPA 2026 offers a 30,000 EGP prize pool awarded to the top 5 teams, along with gifts for the next 5 teams. Additional special awards are dedicated to Nile University teams (all members from NU) and Teen teams, where all members are 18 years old or younger by February 1st, 2026.",
+    body: "NUCPA 2027 offers a 30,000 EGP prize pool and gifts, with winning teams to be decided after judging on the day of the contest. Additional special awards are dedicated to Nile University teams (all members from NU) and Teen teams, where all members are 18 years old or younger by February 1st, 2027.",
     tone: "teal2",
   },
   {
     key: "registration",
-    title: "REGISTRATION & MERCHANDISE",
-    body: "Registration closes on Tuesday, February 10th, 2026, via the official link. The online round is completely free for all registered teams. Merchandise packages will be available after Stage 1, with both mandatory and optional options.",
+    title: "REGISTRATION, FEES & MERCHANDISE",
+    body: "Registration closes on Tuesday, February 2nd, 2027, via the official link. The online round is completely free for all registered teams. The onsite final round requires a minimal non-refundable participation fee per team to ensure seriousness; payment details will be shared after qualification. T-shirts and merchandise will be available for purchase after Stage 1.",
     tone: "teal2",
   },
   {
@@ -39,8 +39,8 @@ export const CARDS = [
   },
   {
     key: "location",
-    title: "CONTEST TIME & LOCATION",
-    body: "The online qualification round will be held remotely on February 14, 2026, at 8:35 PM. The onsite final round will take place on Friday, April 17, 2026, at Nile University Campus, 26th of July Corridor, First Al Sheikh Zayed, Giza Governorate, Egypt. The event runs all day from 9:00 AM to 9:00 PM in fully equipped labs and halls.",
+    title: "CONTEST LOCATION",
+    body: "The online qualification round is held remotely. The onsite final round takes place at Nile University Campus, 26th of July Corridor, First Al Sheikh Zayed, Giza Governorate, Egypt, in fully equipped labs and halls.",
     tone: "teal2",
   },
   {
@@ -123,71 +123,61 @@ export const TIMELINE_ITEMS = [
 export type TimelineItem = (typeof TIMELINE_ITEMS)[number];
 
 export const AWARD_TABS = [
-  { key: "top10", label: "Top 10 Teams" },
-  { key: "nu", label: "NU Student Awards" },
-  { key: "hs", label: "High School Awards" },
+  { key: "topRanked", label: "Top Ranked Teams" },
+  { key: "nu", label: "NU Teams Awards" },
+  { key: "teens", label: "Teens Awards (<= 18)" },
   { key: "first", label: "First Solve Awards" },
 ] as const;
 
 export const PRIZES = {
-  top10: [
+  topRanked: [
     {
-      title: "1st Place:",
-      caption: "Championship and 10,000 EGP Cash Prize",
-      images: ["/assets/trophy.png", "/assets/MEDAL_GOLD.png"],
+      title: "Championship",
+      caption: "Championship Trophy & Cash Prize",
+      images: ["/assets/trophy.png"],
     },
     {
-      title: "2nd Place:",
-      caption: "7,500 EGP Cash Prize",
+      title: "Gold Medal",
+      caption: "Gold Medal, Cash Prize & Gift",
       images: ["/assets/MEDAL_GOLD.png", "/assets/gift.png"],
     },
     {
-      title: "3rd Place:",
-      caption: "5,500 EGP Cash Prize",
+      title: "Silver Medal",
+      caption: "Silver Medal, Cash Prize & Gift",
       images: ["/assets/MEDAL_SILVER.png", "/assets/gift.png"],
     },
     {
-      title: "4th Place:",
-      caption: "4,000 EGP Cash Prize",
-      images: ["/assets/MEDAL_SILVER.png", "/assets/gift.png"],
-    },
-    {
-      title: "5th Place:",
-      caption: "3,000 EGP Cash Prize",
-      images: ["/assets/MEDAL_SILVER.png", "/assets/gift.png"],
-    },
-    {
-      title: "6th - 10th Place:",
-      caption: "Gift",
+      title: "Bronze Medal",
+      caption: "Bronze Medal & Gift",
       images: ["/assets/MEDAL_BRONZE.png", "/assets/gift.png"],
     },
   ],
   nu: [
     {
       title: "1st PLACE (NU):",
-      caption: "Gift",
+      caption: "Special Award",
       images: ["/assets/gift.png"],
     },
     {
       title: "2nd PLACE (NU):",
-      caption: "Gift",
+      caption: "Special Award",
       images: ["/assets/gift.png"],
     },
     {
       title: "3rd PLACE (NU):",
-      caption: "Gift",
+      caption: "Special Award",
       images: ["/assets/gift.png"],
     },
   ],
-  hs: [
+  teens: [
     {
-      title: "1st PLACE (HS):",
-      caption: "Gift",
+      title: "1st PLACE (TEENS):",
+      caption: "Special Award (All Members <= 18)",
       images: ["/assets/gift.png"],
     },
     {
-      title: "2nd PLACE (HS):",
-      caption: "Gift",
+      title: "2nd PLACE (TEENS):",
+      caption: "Special Award (All Members <= 18)",
       images: ["/assets/gift.png"],
     },
   ],
