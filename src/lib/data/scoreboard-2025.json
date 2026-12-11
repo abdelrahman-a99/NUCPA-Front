@@ -1,0 +1,7582 @@
+[
+  {
+    "rank": 1,
+    "team": "WHOAMI Final Battle",
+    "solved": 13,
+    "penalty": 1062,
+    "problems": [
+      {
+        "label": "A",
+        "time": 14,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 14,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": 31,
+        "tries": 1,
+        "status": "first",
+        "afterFreeze": false
+      },
+      {
+        "label": "E",
+        "time": 133,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "F",
+        "time": 141,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": 64,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "H",
+        "time": 64,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "I",
+        "time": 73,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "J",
+        "time": 108,
+        "tries": 1,
+        "status": "first",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": 36,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "L",
+        "time": 221,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "M",
+        "time": 61,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 22,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 2,
+    "team": "Katkoten W Tmra",
+    "solved": 12,
+    "penalty": 1207,
+    "problems": [
+      {
+        "label": "A",
+        "time": 25,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 25,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": 64,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "E",
+        "time": 172,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "F",
+        "time": 172,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": 96,
+        "tries": 4,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "H",
+        "time": 97,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "I",
+        "time": 153,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "J",
+        "time": 154,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": 19,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 111,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 39,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 3,
+    "team": "50 Green Jits",
+    "solved": 12,
+    "penalty": 1335,
+    "problems": [
+      {
+        "label": "A",
+        "time": 15,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 14,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": 113,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "E",
+        "time": 167,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "F",
+        "time": 176,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": 92,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "H",
+        "time": 92,
+        "tries": 8,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "I",
+        "time": 133,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "J",
+        "time": 221,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "K",
+        "time": 29,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 71,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 12,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 4,
+    "team": "Timon w Pumbaa",
+    "solved": 11,
+    "penalty": 904,
+    "problems": [
+      {
+        "label": "A",
+        "time": 27,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 27,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": 110,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "E",
+        "time": 151,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "F",
+        "time": 171,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": 9,
+        "tries": 1,
+        "status": "first",
+        "afterFreeze": false
+      },
+      {
+        "label": "H",
+        "time": 67,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "I",
+        "time": 158,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": 22,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 49,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 33,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 5,
+    "team": "2-SAD",
+    "solved": 11,
+    "penalty": 923,
+    "problems": [
+      {
+        "label": "A",
+        "time": 24,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 24,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": 94,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "E",
+        "time": 125,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "F",
+        "time": 131,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": 45,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "H",
+        "time": 106,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "I",
+        "time": 156,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": 17,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 70,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 31,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 6,
+    "team": "Strangers",
+    "solved": 11,
+    "penalty": 996,
+    "problems": [
+      {
+        "label": "A",
+        "time": 23,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 23,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": 89,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "E",
+        "time": 205,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "F",
+        "time": 205,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "G",
+        "time": 42,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "H",
+        "time": 143,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "I",
+        "time": 128,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "J",
+        "time": null,
+        "tries": 1,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "K",
+        "time": 58,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 66,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 14,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "P",
+        "time": null,
+        "tries": 5,
+        "status": "incorrect",
+        "afterFreeze": true
+      }
+    ]
+  },
+  {
+    "rank": 7,
+    "team": "Heisendoksh",
+    "solved": 11,
+    "penalty": 1048,
+    "problems": [
+      {
+        "label": "A",
+        "time": 45,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 45,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": 40,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "D",
+        "time": null,
+        "tries": 2,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "G",
+        "time": 70,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "H",
+        "time": 85,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "I",
+        "time": 119,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "J",
+        "time": null,
+        "tries": 1,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "K",
+        "time": 7,
+        "tries": 2,
+        "status": "first",
+        "afterFreeze": false
+      },
+      {
+        "label": "L",
+        "time": 213,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "M",
+        "time": 93,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 58,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "P",
+        "time": 173,
+        "tries": 2,
+        "status": "first",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 8,
+    "team": "مؤمن بالله وانا ادهم",
+    "solved": 11,
+    "penalty": 1184,
+    "problems": [
+      {
+        "label": "A",
+        "time": 7,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 9,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": 113,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "E",
+        "time": 207,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "F",
+        "time": 233,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "G",
+        "time": 47,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "H",
+        "time": 95,
+        "tries": 4,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "I",
+        "time": 151,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": 26,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 64,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 32,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 9,
+    "team": "4SITP",
+    "solved": 11,
+    "penalty": 1195,
+    "problems": [
+      {
+        "label": "A",
+        "time": 11,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 11,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": 49,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "E",
+        "time": 191,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "F",
+        "time": 191,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "G",
+        "time": 98,
+        "tries": 8,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "H",
+        "time": 215,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "I",
+        "time": 109,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "J",
+        "time": null,
+        "tries": 3,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "K",
+        "time": 7,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 87,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 26,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 10,
+    "team": "Maharat Da3",
+    "solved": 11,
+    "penalty": 1250,
+    "problems": [
+      {
+        "label": "A",
+        "time": 14,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 30,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": 55,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "E",
+        "time": 164,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "F",
+        "time": 221,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "G",
+        "time": 78,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "H",
+        "time": 90,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "I",
+        "time": 239,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "K",
+        "time": 64,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 108,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 27,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 11,
+    "team": "Saad Nabeha",
+    "solved": 11,
+    "penalty": 1307,
+    "problems": [
+      {
+        "label": "A",
+        "time": 18,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 18,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": 75,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "E",
+        "time": 159,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "F",
+        "time": 159,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": 90,
+        "tries": 4,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "H",
+        "time": 239,
+        "tries": 11,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "I",
+        "time": 176,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": 11,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "L",
+        "time": null,
+        "tries": 1,
+        "status": "incorrect",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 53,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 29,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 12,
+    "team": "سد النهضة",
+    "solved": 11,
+    "penalty": 1385,
+    "problems": [
+      {
+        "label": "A",
+        "time": 31,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 31,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": 156,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "E",
+        "time": 120,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "F",
+        "time": 121,
+        "tries": 1,
+        "status": "first",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": 183,
+        "tries": 4,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "H",
+        "time": 184,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "I",
+        "time": 212,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "K",
+        "time": 25,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 175,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 47,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 13,
+    "team": "3la Elmashy",
+    "solved": 10,
+    "penalty": 844,
+    "problems": [
+      {
+        "label": "A",
+        "time": 40,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 40,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": 76,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "E",
+        "time": 201,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "F",
+        "time": null,
+        "tries": 5,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "G",
+        "time": 79,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "H",
+        "time": 18,
+        "tries": 2,
+        "status": "first",
+        "afterFreeze": false
+      },
+      {
+        "label": "I",
+        "time": 142,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": 30,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 109,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 49,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 14,
+    "team": "عامل تمام",
+    "solved": 10,
+    "penalty": 924,
+    "problems": [
+      {
+        "label": "A",
+        "time": 28,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 35,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": 77,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "E",
+        "time": 181,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "F",
+        "time": null,
+        "tries": 1,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "G",
+        "time": 87,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "H",
+        "time": 134,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "I",
+        "time": 150,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": 55,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 103,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 34,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 15,
+    "team": "EOI - MOoooo satalanaaa",
+    "solved": 10,
+    "penalty": 1148,
+    "problems": [
+      {
+        "label": "A",
+        "time": 25,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 25,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": 103,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "E",
+        "time": 148,
+        "tries": 4,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "F",
+        "time": 149,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": 82,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "H",
+        "time": null,
+        "tries": 2,
+        "status": "incorrect",
+        "afterFreeze": false
+      },
+      {
+        "label": "I",
+        "time": null,
+        "tries": 5,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "J",
+        "time": null,
+        "tries": 1,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "K",
+        "time": 31,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "L",
+        "time": 208,
+        "tries": 9,
+        "status": "first",
+        "afterFreeze": true
+      },
+      {
+        "label": "M",
+        "time": 70,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 7,
+        "tries": 1,
+        "status": "first",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 16,
+    "team": "E7na Gayeen Nozha Wla EEEH",
+    "solved": 9,
+    "penalty": 536,
+    "problems": [
+      {
+        "label": "A",
+        "time": 37,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 37,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": 75,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": 24,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "H",
+        "time": 24,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "I",
+        "time": 115,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": 47,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 98,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 39,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "P",
+        "time": null,
+        "tries": 5,
+        "status": "incorrect",
+        "afterFreeze": true
+      }
+    ]
+  },
+  {
+    "rank": 17,
+    "team": "انا جايلك وناويها",
+    "solved": 9,
+    "penalty": 717,
+    "problems": [
+      {
+        "label": "A",
+        "time": 30,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 32,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": 88,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "E",
+        "time": null,
+        "tries": 1,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "G",
+        "time": 62,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "H",
+        "time": 122,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "I",
+        "time": 144,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": 41,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 103,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 55,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 18,
+    "team": "tet7al_binary_search?",
+    "solved": 9,
+    "penalty": 719,
+    "problems": [
+      {
+        "label": "A",
+        "time": 16,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 16,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": 115,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": 63,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "H",
+        "time": 91,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "I",
+        "time": 176,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "J",
+        "time": null,
+        "tries": 3,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "K",
+        "time": 10,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 124,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 28,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 19,
+    "team": "Mafeesh wa2t lel tafkeer",
+    "solved": 9,
+    "penalty": 742,
+    "problems": [
+      {
+        "label": "A",
+        "time": 14,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 16,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": 117,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": 61,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "H",
+        "time": 82,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "I",
+        "time": 216,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "K",
+        "time": 8,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 92,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 36,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "P",
+        "time": null,
+        "tries": 2,
+        "status": "incorrect",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 20,
+    "team": "كبدة المنوفيه",
+    "solved": 9,
+    "penalty": 757,
+    "problems": [
+      {
+        "label": "A",
+        "time": 55,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 54,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": 93,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "E",
+        "time": null,
+        "tries": 9,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "F",
+        "time": null,
+        "tries": 1,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "G",
+        "time": 43,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "H",
+        "time": 85,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "I",
+        "time": 155,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": 31,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 123,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 58,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 21,
+    "team": "مش فارقة، أي حاجة",
+    "solved": 9,
+    "penalty": 785,
+    "problems": [
+      {
+        "label": "A",
+        "time": 20,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 21,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": 149,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": 54,
+        "tries": 4,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "H",
+        "time": 87,
+        "tries": 4,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "I",
+        "time": 119,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": 13,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 129,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 33,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 22,
+    "team": "Drop table competitors",
+    "solved": 9,
+    "penalty": 804,
+    "problems": [
+      {
+        "label": "A",
+        "time": 29,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 33,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": 142,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "E",
+        "time": null,
+        "tries": 2,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "F",
+        "time": null,
+        "tries": 8,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "G",
+        "time": 70,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "H",
+        "time": 114,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "I",
+        "time": 165,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": 27,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 86,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 58,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 23,
+    "team": "Manga 3wees",
+    "solved": 9,
+    "penalty": 821,
+    "problems": [
+      {
+        "label": "A",
+        "time": 50,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 51,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": 75,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "E",
+        "time": null,
+        "tries": 1,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "F",
+        "time": null,
+        "tries": 1,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "G",
+        "time": 89,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "H",
+        "time": 126,
+        "tries": 5,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "I",
+        "time": 162,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": 15,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 137,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 36,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 24,
+    "team": "PGs ?",
+    "solved": 9,
+    "penalty": 850,
+    "problems": [
+      {
+        "label": "A",
+        "time": 15,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 70,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": 59,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": 83,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "H",
+        "time": 138,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "I",
+        "time": 160,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": 25,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 116,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 104,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 25,
+    "team": "Tired and Retired",
+    "solved": 9,
+    "penalty": 1002,
+    "problems": [
+      {
+        "label": "A",
+        "time": 11,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 9,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": 122,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": 81,
+        "tries": 4,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "H",
+        "time": 80,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "I",
+        "time": 208,
+        "tries": 7,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "J",
+        "time": null,
+        "tries": 4,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "K",
+        "time": 24,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 158,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 29,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 26,
+    "team": "Shallow Red",
+    "solved": 9,
+    "penalty": 1095,
+    "problems": [
+      {
+        "label": "A",
+        "time": 29,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 29,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": 178,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "E",
+        "time": null,
+        "tries": 9,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "F",
+        "time": null,
+        "tries": 6,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "G",
+        "time": 86,
+        "tries": 7,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "H",
+        "time": 191,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "I",
+        "time": 200,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "K",
+        "time": 9,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 135,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 98,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 27,
+    "team": "Wa_Nueid",
+    "solved": 9,
+    "penalty": 1105,
+    "problems": [
+      {
+        "label": "A",
+        "time": 13,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 23,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": 198,
+        "tries": 4,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "E",
+        "time": 78,
+        "tries": 2,
+        "status": "first",
+        "afterFreeze": false
+      },
+      {
+        "label": "F",
+        "time": null,
+        "tries": 6,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "G",
+        "time": 220,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "H",
+        "time": 218,
+        "tries": 6,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "K",
+        "time": 53,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 102,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 20,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 28,
+    "team": "DDoS attack",
+    "solved": 9,
+    "penalty": 1204,
+    "problems": [
+      {
+        "label": "A",
+        "time": 28,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 28,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": 194,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "G",
+        "time": 148,
+        "tries": 7,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "H",
+        "time": 149,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "I",
+        "time": 236,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "K",
+        "time": 20,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 117,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 64,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 29,
+    "team": "Started from the bottom",
+    "solved": 8,
+    "penalty": 562,
+    "problems": [
+      {
+        "label": "A",
+        "time": 17,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 17,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": 163,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": 63,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "I",
+        "time": 119,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": 25,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 100,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 38,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 30,
+    "team": "تم تعبئة الكرش بنجاح",
+    "solved": 8,
+    "penalty": 584,
+    "problems": [
+      {
+        "label": "A",
+        "time": 26,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 26,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": 153,
+        "tries": 5,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "E",
+        "time": null,
+        "tries": 1,
+        "status": "incorrect",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": 56,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "H",
+        "time": null,
+        "tries": 4,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "I",
+        "time": 95,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": 29,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 68,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 11,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "P",
+        "time": null,
+        "tries": 1,
+        "status": "incorrect",
+        "afterFreeze": true
+      }
+    ]
+  },
+  {
+    "rank": 31,
+    "team": "DP or not to be",
+    "solved": 8,
+    "penalty": 610,
+    "problems": [
+      {
+        "label": "A",
+        "time": 23,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 23,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": 110,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "E",
+        "time": null,
+        "tries": 2,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "G",
+        "time": 75,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "I",
+        "time": 170,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": 38,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 120,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 11,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 32,
+    "team": "Just for keef",
+    "solved": 8,
+    "penalty": 680,
+    "problems": [
+      {
+        "label": "A",
+        "time": 19,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 20,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": 224,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "G",
+        "time": 87,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "H",
+        "time": 124,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": 69,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 98,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 39,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 33,
+    "team": "White Morning!!!",
+    "solved": 8,
+    "penalty": 684,
+    "problems": [
+      {
+        "label": "A",
+        "time": 33,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 33,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": 83,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "E",
+        "time": null,
+        "tries": 1,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "F",
+        "time": null,
+        "tries": 1,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "G",
+        "time": 119,
+        "tries": 5,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "H",
+        "time": null,
+        "tries": 9,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "I",
+        "time": 204,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "K",
+        "time": 23,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 94,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 15,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 34,
+    "team": "Pistachio FanClub",
+    "solved": 8,
+    "penalty": 695,
+    "problems": [
+      {
+        "label": "A",
+        "time": 45,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 46,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": 184,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "G",
+        "time": 12,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "I",
+        "time": 214,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "K",
+        "time": 39,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 90,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 25,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 35,
+    "team": "chmod777",
+    "solved": 8,
+    "penalty": 715,
+    "problems": [
+      {
+        "label": "A",
+        "time": 6,
+        "tries": 1,
+        "status": "first",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 8,
+        "tries": 2,
+        "status": "first",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": 169,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "E",
+        "time": null,
+        "tries": 2,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "G",
+        "time": 68,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "H",
+        "time": null,
+        "tries": 1,
+        "status": "incorrect",
+        "afterFreeze": false
+      },
+      {
+        "label": "I",
+        "time": 212,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "K",
+        "time": 34,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 90,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 28,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 36,
+    "team": "M3lsh",
+    "solved": 8,
+    "penalty": 762,
+    "problems": [
+      {
+        "label": "A",
+        "time": 19,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 19,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": 145,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "E",
+        "time": null,
+        "tries": 1,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "F",
+        "time": null,
+        "tries": 3,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "G",
+        "time": 66,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "H",
+        "time": 175,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": 93,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 108,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 37,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 37,
+    "team": "Codey Pistachio",
+    "solved": 8,
+    "penalty": 934,
+    "problems": [
+      {
+        "label": "A",
+        "time": 32,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 32,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": 184,
+        "tries": 5,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "E",
+        "time": null,
+        "tries": 5,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "F",
+        "time": null,
+        "tries": 6,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "G",
+        "time": 106,
+        "tries": 7,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "I",
+        "time": 134,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": 51,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 88,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 27,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 38,
+    "team": "Nested Pure Life",
+    "solved": 8,
+    "penalty": 950,
+    "problems": [
+      {
+        "label": "A",
+        "time": 23,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 26,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": null,
+        "tries": 1,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "G",
+        "time": 70,
+        "tries": 6,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "H",
+        "time": 162,
+        "tries": 5,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "I",
+        "time": 228,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "K",
+        "time": 40,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 88,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 53,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 39,
+    "team": "Tm Ta3be2at Al Kersh Benaga7",
+    "solved": 8,
+    "penalty": 999,
+    "problems": [
+      {
+        "label": "A",
+        "time": 49,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 49,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": 198,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "H",
+        "time": 197,
+        "tries": 7,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "I",
+        "time": 167,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": 69,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 86,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 24,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 40,
+    "team": "Participating Limit Exceeded",
+    "solved": 8,
+    "penalty": 1041,
+    "problems": [
+      {
+        "label": "A",
+        "time": 21,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 34,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": 72,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "E",
+        "time": null,
+        "tries": 1,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "G",
+        "time": 97,
+        "tries": 5,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "H",
+        "time": null,
+        "tries": 5,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "I",
+        "time": 196,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "K",
+        "time": 124,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 147,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 130,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 41,
+    "team": "Two newbies",
+    "solved": 8,
+    "penalty": 1078,
+    "problems": [
+      {
+        "label": "A",
+        "time": 25,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 26,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": 177,
+        "tries": 4,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": 121,
+        "tries": 11,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "H",
+        "time": 144,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "I",
+        "time": null,
+        "tries": 8,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "J",
+        "time": null,
+        "tries": 1,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "K",
+        "time": 42,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 100,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 103,
+        "tries": 5,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 42,
+    "team": "يارب الخلاص عشان خلاص",
+    "solved": 8,
+    "penalty": 1225,
+    "problems": [
+      {
+        "label": "A",
+        "time": 60,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 63,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": 156,
+        "tries": 4,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": 72,
+        "tries": 7,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "H",
+        "time": 188,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "K",
+        "time": 100,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 216,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "O",
+        "time": 90,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 43,
+    "team": "ElTeyran Elnayma",
+    "solved": 7,
+    "penalty": 464,
+    "problems": [
+      {
+        "label": "A",
+        "time": 37,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 37,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": 51,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "H",
+        "time": null,
+        "tries": 5,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "I",
+        "time": 169,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": 15,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 76,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 39,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 44,
+    "team": "ana_w_ana",
+    "solved": 7,
+    "penalty": 536,
+    "problems": [
+      {
+        "label": "A",
+        "time": 29,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 28,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": 169,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": 63,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "I",
+        "time": null,
+        "tries": 3,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "K",
+        "time": 22,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 165,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 40,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "P",
+        "time": null,
+        "tries": 6,
+        "status": "incorrect",
+        "afterFreeze": true
+      }
+    ]
+  },
+  {
+    "rank": 45,
+    "team": "deeken mn 8er fera5",
+    "solved": 7,
+    "penalty": 623,
+    "problems": [
+      {
+        "label": "A",
+        "time": 14,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 24,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": null,
+        "tries": 8,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "G",
+        "time": 48,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "I",
+        "time": 207,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "K",
+        "time": 42,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 149,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 59,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 46,
+    "team": "mt5rg whyt5rg",
+    "solved": 7,
+    "penalty": 651,
+    "problems": [
+      {
+        "label": "A",
+        "time": 69,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 68,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": null,
+        "tries": 2,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "G",
+        "time": 152,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "H",
+        "time": null,
+        "tries": 1,
+        "status": "incorrect",
+        "afterFreeze": false
+      },
+      {
+        "label": "I",
+        "time": 97,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": 36,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 107,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 62,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 47,
+    "team": "5 جنيه بتنجان",
+    "solved": 7,
+    "penalty": 668,
+    "problems": [
+      {
+        "label": "A",
+        "time": 56,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 56,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": null,
+        "tries": 2,
+        "status": "incorrect",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": 170,
+        "tries": 4,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "H",
+        "time": null,
+        "tries": 2,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "I",
+        "time": 35,
+        "tries": 1,
+        "status": "first",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": 69,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 179,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 43,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 48,
+    "team": "Murphy's Law",
+    "solved": 7,
+    "penalty": 669,
+    "problems": [
+      {
+        "label": "A",
+        "time": 29,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 29,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": 181,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "G",
+        "time": 107,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": 76,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 127,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 60,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 49,
+    "team": "Mtz3l4 ya 3B3ATY A54 mra walahy",
+    "solved": 7,
+    "penalty": 684,
+    "problems": [
+      {
+        "label": "A",
+        "time": 77,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 77,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": null,
+        "tries": 1,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "E",
+        "time": null,
+        "tries": 1,
+        "status": "incorrect",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": 70,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "I",
+        "time": 206,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "K",
+        "time": 19,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 117,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 98,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 50,
+    "team": "اولاد العم سامر",
+    "solved": 7,
+    "penalty": 691,
+    "problems": [
+      {
+        "label": "A",
+        "time": 28,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 28,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": 76,
+        "tries": 4,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "H",
+        "time": 201,
+        "tries": 8,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "I",
+        "time": null,
+        "tries": 1,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "K",
+        "time": 22,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 97,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 39,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 51,
+    "team": "Bort2ana",
+    "solved": 7,
+    "penalty": 784,
+    "problems": [
+      {
+        "label": "A",
+        "time": 59,
+        "tries": 4,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 60,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": null,
+        "tries": 9,
+        "status": "incorrect",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": 30,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "H",
+        "time": null,
+        "tries": 1,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "I",
+        "time": 238,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "K",
+        "time": 54,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 188,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "O",
+        "time": 35,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 52,
+    "team": "سوبيا و تمر",
+    "solved": 7,
+    "penalty": 792,
+    "problems": [
+      {
+        "label": "A",
+        "time": 30,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 31,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": 175,
+        "tries": 5,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": 142,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": 60,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 147,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 87,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 53,
+    "team": "نادي كارهي سيميوني",
+    "solved": 7,
+    "penalty": 899,
+    "problems": [
+      {
+        "label": "A",
+        "time": 27,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 27,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": 234,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "G",
+        "time": 123,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": 210,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "M",
+        "time": 103,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 75,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 54,
+    "team": "e7na_noober",
+    "solved": 7,
+    "penalty": 929,
+    "problems": [
+      {
+        "label": "A",
+        "time": 18,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 18,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": null,
+        "tries": 3,
+        "status": "incorrect",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": 77,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "H",
+        "time": 224,
+        "tries": 14,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "K",
+        "time": 33,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 153,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 66,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "P",
+        "time": null,
+        "tries": 3,
+        "status": "incorrect",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 55,
+    "team": "Kamusari",
+    "solved": 7,
+    "penalty": 966,
+    "problems": [
+      {
+        "label": "A",
+        "time": 18,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 24,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": 114,
+        "tries": 6,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "I",
+        "time": 229,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "K",
+        "time": 138,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 178,
+        "tries": 5,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 65,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 56,
+    "team": "RIP Abo El A7naf",
+    "solved": 7,
+    "penalty": 1158,
+    "problems": [
+      {
+        "label": "A",
+        "time": 66,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 66,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": 238,
+        "tries": 8,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "G",
+        "time": 139,
+        "tries": 4,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": 80,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 174,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 75,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 57,
+    "team": "etlamm el mat3os 3ala khaib el raga2",
+    "solved": 6,
+    "penalty": 256,
+    "problems": [
+      {
+        "label": "A",
+        "time": 14,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 19,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": 23,
+        "tries": 4,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "H",
+        "time": null,
+        "tries": 5,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "K",
+        "time": 35,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 63,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 42,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 58,
+    "team": "Modarseen 3la ma tofrag",
+    "solved": 6,
+    "penalty": 275,
+    "problems": [
+      {
+        "label": "A",
+        "time": 28,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 28,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": null,
+        "tries": 4,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "G",
+        "time": 47,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": 16,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 99,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 37,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 59,
+    "team": "Jinxed",
+    "solved": 6,
+    "penalty": 387,
+    "problems": [
+      {
+        "label": "A",
+        "time": 30,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 30,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": null,
+        "tries": 2,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "G",
+        "time": 126,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "H",
+        "time": null,
+        "tries": 3,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "K",
+        "time": 23,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 64,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 94,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 60,
+    "team": "ManiAC",
+    "solved": 6,
+    "penalty": 465,
+    "problems": [
+      {
+        "label": "A",
+        "time": 24,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 45,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": 77,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": 100,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 130,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 29,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 61,
+    "team": "Gumblyas",
+    "solved": 6,
+    "penalty": 469,
+    "problems": [
+      {
+        "label": "A",
+        "time": 28,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 45,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": 125,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": 61,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 135,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 35,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 62,
+    "team": "Proofsensi",
+    "solved": 6,
+    "penalty": 497,
+    "problems": [
+      {
+        "label": "A",
+        "time": 44,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 44,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": 148,
+        "tries": 7,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": 19,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 34,
+        "tries": 1,
+        "status": "first",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 68,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 63,
+    "team": "Sobia Laban TamrHendy",
+    "solved": 6,
+    "penalty": 536,
+    "problems": [
+      {
+        "label": "A",
+        "time": 20,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 25,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": null,
+        "tries": 3,
+        "status": "incorrect",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": 93,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": 59,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 164,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 75,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 64,
+    "team": "Code palmer",
+    "solved": 6,
+    "penalty": 580,
+    "problems": [
+      {
+        "label": "A",
+        "time": 58,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 59,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": null,
+        "tries": 4,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "G",
+        "time": 118,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": 40,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 215,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "O",
+        "time": 50,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 65,
+    "team": "Super (NU)",
+    "solved": 6,
+    "penalty": 627,
+    "problems": [
+      {
+        "label": "A",
+        "time": 21,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 43,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": 37,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": 158,
+        "tries": 5,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 143,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 85,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 66,
+    "team": "Gaza Ard El3za",
+    "solved": 6,
+    "penalty": 636,
+    "problems": [
+      {
+        "label": "A",
+        "time": 37,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 37,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": null,
+        "tries": 4,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "E",
+        "time": null,
+        "tries": 3,
+        "status": "incorrect",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": 72,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": 96,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 172,
+        "tries": 8,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 42,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 67,
+    "team": "elmenia_and_eskendrya_UNITED",
+    "solved": 6,
+    "penalty": 664,
+    "problems": [
+      {
+        "label": "A",
+        "time": 45,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 46,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": null,
+        "tries": 1,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "G",
+        "time": 132,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": 108,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 201,
+        "tries": 4,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "O",
+        "time": 32,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 68,
+    "team": "Zero ACPC",
+    "solved": 6,
+    "penalty": 687,
+    "problems": [
+      {
+        "label": "A",
+        "time": 29,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 29,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": 208,
+        "tries": 6,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "K",
+        "time": 121,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 142,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 18,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 69,
+    "team": "Raikiri Masters",
+    "solved": 6,
+    "penalty": 709,
+    "problems": [
+      {
+        "label": "A",
+        "time": 58,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 62,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "E",
+        "time": null,
+        "tries": 2,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "G",
+        "time": 83,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": 205,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "M",
+        "time": 178,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 43,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 70,
+    "team": "Ah_ya_Alisson_Ah",
+    "solved": 6,
+    "penalty": 721,
+    "problems": [
+      {
+        "label": "A",
+        "time": 96,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 112,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": 55,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": 77,
+        "tries": 4,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 159,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 42,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 71,
+    "team": "The Dundies(NU)",
+    "solved": 6,
+    "penalty": 802,
+    "problems": [
+      {
+        "label": "A",
+        "time": 36,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 42,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": 205,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "G",
+        "time": 130,
+        "tries": 5,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": 123,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": null,
+        "tries": 2,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "O",
+        "time": 106,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 72,
+    "team": "GrandMustards",
+    "solved": 6,
+    "penalty": 835,
+    "problems": [
+      {
+        "label": "A",
+        "time": 65,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 79,
+        "tries": 4,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": null,
+        "tries": 2,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "G",
+        "time": 136,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": 115,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 181,
+        "tries": 5,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "O",
+        "time": 99,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 73,
+    "team": "شمعون شرفنطح",
+    "solved": 6,
+    "penalty": 869,
+    "problems": [
+      {
+        "label": "A",
+        "time": 92,
+        "tries": 5,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 92,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": null,
+        "tries": 4,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "G",
+        "time": null,
+        "tries": 7,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "I",
+        "time": 179,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": 42,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 219,
+        "tries": 4,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "O",
+        "time": 85,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 74,
+    "team": "EOI - sqrt(square head)",
+    "solved": 6,
+    "penalty": 875,
+    "problems": [
+      {
+        "label": "A",
+        "time": 76,
+        "tries": 4,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 78,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": null,
+        "tries": 3,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "G",
+        "time": 130,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": 81,
+        "tries": 4,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 156,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 114,
+        "tries": 4,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 75,
+    "team": "Dp or !(2b)",
+    "solved": 6,
+    "penalty": 887,
+    "problems": [
+      {
+        "label": "A",
+        "time": 34,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 34,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": 133,
+        "tries": 6,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": 169,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 235,
+        "tries": 4,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "O",
+        "time": 82,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 76,
+    "team": "gayeen mn el obour",
+    "solved": 6,
+    "penalty": 1153,
+    "problems": [
+      {
+        "label": "A",
+        "time": 44,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 44,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": 234,
+        "tries": 23,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "E",
+        "time": null,
+        "tries": 1,
+        "status": "incorrect",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": 153,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": 104,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 114,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 77,
+    "team": "العتاوله",
+    "solved": 5,
+    "penalty": 326,
+    "problems": [
+      {
+        "label": "A",
+        "time": 25,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 25,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": null,
+        "tries": 3,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "G",
+        "time": 74,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": null,
+        "tries": 6,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "M",
+        "time": 128,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 54,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 78,
+    "team": "We need job!",
+    "solved": 5,
+    "penalty": 406,
+    "problems": [
+      {
+        "label": "A",
+        "time": 27,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 40,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": null,
+        "tries": 17,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "K",
+        "time": 44,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 182,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "O",
+        "time": 73,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 79,
+    "team": "AScending",
+    "solved": 5,
+    "penalty": 517,
+    "problems": [
+      {
+        "label": "A",
+        "time": 37,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 38,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": null,
+        "tries": 1,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "G",
+        "time": 154,
+        "tries": 8,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": 50,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 58,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 80,
+    "team": "4agar El pistachio(NU)",
+    "solved": 5,
+    "penalty": 548,
+    "problems": [
+      {
+        "label": "A",
+        "time": 43,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 64,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": 165,
+        "tries": 5,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": 83,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": null,
+        "tries": 1,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "O",
+        "time": 73,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 81,
+    "team": "Gang Of Two",
+    "solved": 5,
+    "penalty": 551,
+    "problems": [
+      {
+        "label": "A",
+        "time": 46,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 60,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": null,
+        "tries": 9,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "G",
+        "time": 135,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": 74,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 156,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 82,
+    "team": "Green Fox",
+    "solved": 5,
+    "penalty": 559,
+    "problems": [
+      {
+        "label": "A",
+        "time": 13,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 14,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": 170,
+        "tries": 7,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": null,
+        "tries": 4,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "M",
+        "time": 194,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "O",
+        "time": 48,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 83,
+    "team": "linux_users_101",
+    "solved": 5,
+    "penalty": 588,
+    "problems": [
+      {
+        "label": "A",
+        "time": 65,
+        "tries": 6,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 66,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": 106,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": null,
+        "tries": 10,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "M",
+        "time": 159,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 92,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 84,
+    "team": "الألمانية لمكافحة الحشرات",
+    "solved": 5,
+    "penalty": 624,
+    "problems": [
+      {
+        "label": "A",
+        "time": 50,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 80,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": 210,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "H",
+        "time": null,
+        "tries": 1,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "K",
+        "time": 56,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 128,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 85,
+    "team": "Block Lel Adhock",
+    "solved": 5,
+    "penalty": 1054,
+    "problems": [
+      {
+        "label": "A",
+        "time": 214,
+        "tries": 11,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "B",
+        "time": 216,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "G",
+        "time": null,
+        "tries": 15,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "K",
+        "time": 81,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 192,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "O",
+        "time": 51,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 86,
+    "team": "Eulerian Powder.",
+    "solved": 4,
+    "penalty": 303,
+    "problems": [
+      {
+        "label": "A",
+        "time": 21,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 28,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": null,
+        "tries": 2,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "G",
+        "time": null,
+        "tries": 7,
+        "status": "incorrect",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": 183,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "O",
+        "time": 51,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 87,
+    "team": "Ma tBinary search ya fala7",
+    "solved": 4,
+    "penalty": 337,
+    "problems": [
+      {
+        "label": "A",
+        "time": 37,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 37,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "C",
+        "time": null,
+        "tries": 6,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "K",
+        "time": 75,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 108,
+        "tries": 4,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 88,
+    "team": "EOI-Unique",
+    "solved": 4,
+    "penalty": 363,
+    "problems": [
+      {
+        "label": "A",
+        "time": 56,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 58,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": 112,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": null,
+        "tries": 3,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "O",
+        "time": 77,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 89,
+    "team": "لم يسلم الكود و فر هاربا",
+    "solved": 4,
+    "penalty": 439,
+    "problems": [
+      {
+        "label": "A",
+        "time": 51,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 52,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": 183,
+        "tries": 6,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "H",
+        "time": null,
+        "tries": 1,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "O",
+        "time": 33,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 90,
+    "team": "disqualifiers",
+    "solved": 4,
+    "penalty": 447,
+    "problems": [
+      {
+        "label": "A",
+        "time": 91,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 93,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": null,
+        "tries": 7,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "K",
+        "time": 74,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": null,
+        "tries": 1,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "O",
+        "time": 149,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 91,
+    "team": "Shay blbn(NU)",
+    "solved": 4,
+    "penalty": 484,
+    "problems": [
+      {
+        "label": "A",
+        "time": 69,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 70,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": null,
+        "tries": 7,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "M",
+        "time": 221,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "O",
+        "time": 104,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 92,
+    "team": "ERROR (NU)",
+    "solved": 4,
+    "penalty": 545,
+    "problems": [
+      {
+        "label": "A",
+        "time": 118,
+        "tries": 4,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 118,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": null,
+        "tries": 8,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "M",
+        "time": 169,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 60,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 93,
+    "team": "El7enklis",
+    "solved": 4,
+    "penalty": 561,
+    "problems": [
+      {
+        "label": "A",
+        "time": 96,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 98,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": null,
+        "tries": 10,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "M",
+        "time": 209,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "O",
+        "time": 118,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 94,
+    "team": "فوانيس القمبوطر",
+    "solved": 4,
+    "penalty": 576,
+    "problems": [
+      {
+        "label": "A",
+        "time": 44,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 45,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "E",
+        "time": null,
+        "tries": 2,
+        "status": "incorrect",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": 203,
+        "tries": 4,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "I",
+        "time": 224,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "O",
+        "time": null,
+        "tries": 2,
+        "status": "incorrect",
+        "afterFreeze": true
+      }
+    ]
+  },
+  {
+    "rank": 95,
+    "team": "Bnat El7ag DP",
+    "solved": 4,
+    "penalty": 583,
+    "problems": [
+      {
+        "label": "A",
+        "time": 106,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 174,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": null,
+        "tries": 12,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "K",
+        "time": 121,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 102,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 96,
+    "team": "thnya elnaggar y5ls",
+    "solved": 4,
+    "penalty": 670,
+    "problems": [
+      {
+        "label": "A",
+        "time": 43,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 61,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": 176,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 210,
+        "tries": 6,
+        "status": "solved",
+        "afterFreeze": true
+      }
+    ]
+  },
+  {
+    "rank": 97,
+    "team": "Kamony",
+    "solved": 4,
+    "penalty": 703,
+    "problems": [
+      {
+        "label": "A",
+        "time": 114,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 115,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": 190,
+        "tries": 8,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "H",
+        "time": null,
+        "tries": 1,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "K",
+        "time": null,
+        "tries": 3,
+        "status": "incorrect",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 144,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 98,
+    "team": "Unexpected Bobs",
+    "solved": 4,
+    "penalty": 767,
+    "problems": [
+      {
+        "label": "A",
+        "time": 69,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 73,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": 238,
+        "tries": 13,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "K",
+        "time": null,
+        "tries": 2,
+        "status": "incorrect",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 87,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 99,
+    "team": "int best_room = 114",
+    "solved": 4,
+    "penalty": 781,
+    "problems": [
+      {
+        "label": "A",
+        "time": 125,
+        "tries": 10,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 136,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": null,
+        "tries": 4,
+        "status": "incorrect",
+        "afterFreeze": false
+      },
+      {
+        "label": "H",
+        "time": null,
+        "tries": 4,
+        "status": "incorrect",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": null,
+        "tries": 5,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "M",
+        "time": 196,
+        "tries": 4,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "O",
+        "time": 44,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 100,
+    "team": "Ana m4 z3lan bs el 25K htt2ssem 3lena",
+    "solved": 4,
+    "penalty": 862,
+    "problems": [
+      {
+        "label": "A",
+        "time": 109,
+        "tries": 10,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 109,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": null,
+        "tries": 2,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "K",
+        "time": 117,
+        "tries": 4,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 187,
+        "tries": 6,
+        "status": "solved",
+        "afterFreeze": true
+      }
+    ]
+  },
+  {
+    "rank": 101,
+    "team": "Hya k7k wla k3k",
+    "solved": 4,
+    "penalty": 973,
+    "problems": [
+      {
+        "label": "A",
+        "time": 198,
+        "tries": 7,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "B",
+        "time": 199,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "C",
+        "time": null,
+        "tries": 1,
+        "status": "incorrect",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": 210,
+        "tries": 6,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "I",
+        "time": null,
+        "tries": 1,
+        "status": "incorrect",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": null,
+        "tries": 1,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "O",
+        "time": 126,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 102,
+    "team": "Delusional Addicts",
+    "solved": 3,
+    "penalty": 152,
+    "problems": [
+      {
+        "label": "A",
+        "time": 36,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 37,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": null,
+        "tries": 2,
+        "status": "incorrect",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": null,
+        "tries": 2,
+        "status": "incorrect",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": null,
+        "tries": 2,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "O",
+        "time": 79,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 103,
+    "team": "Eltakweed wl noor",
+    "solved": 3,
+    "penalty": 205,
+    "problems": [
+      {
+        "label": "A",
+        "time": 42,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 44,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": null,
+        "tries": 4,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "M",
+        "time": null,
+        "tries": 3,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "O",
+        "time": 79,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 104,
+    "team": "Patience Limit Exceeded",
+    "solved": 3,
+    "penalty": 229,
+    "problems": [
+      {
+        "label": "A",
+        "time": 70,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 71,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": null,
+        "tries": 9,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "O",
+        "time": 28,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "P",
+        "time": null,
+        "tries": 3,
+        "status": "incorrect",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 105,
+    "team": "Code, What Code ?! (NU)",
+    "solved": 3,
+    "penalty": 244,
+    "problems": [
+      {
+        "label": "A",
+        "time": 63,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 64,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": null,
+        "tries": 4,
+        "status": "incorrect",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": null,
+        "tries": 3,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "O",
+        "time": 77,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 106,
+    "team": "Code_del_ray",
+    "solved": 3,
+    "penalty": 291,
+    "problems": [
+      {
+        "label": "A",
+        "time": 24,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 25,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "E",
+        "time": null,
+        "tries": 3,
+        "status": "incorrect",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": null,
+        "tries": 9,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "H",
+        "time": null,
+        "tries": 2,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "K",
+        "time": null,
+        "tries": 1,
+        "status": "incorrect",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 202,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": true
+      }
+    ]
+  },
+  {
+    "rank": 107,
+    "team": "A5wat Banat El7ag DP",
+    "solved": 3,
+    "penalty": 313,
+    "problems": [
+      {
+        "label": "A",
+        "time": 80,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 80,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": null,
+        "tries": 2,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "O",
+        "time": 113,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 108,
+    "team": "Last Thread of Hope After El-Thread of Hope el A2wlany",
+    "solved": 3,
+    "penalty": 337,
+    "problems": [
+      {
+        "label": "A",
+        "time": 27,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 28,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": null,
+        "tries": 5,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "K",
+        "time": null,
+        "tries": 2,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "O",
+        "time": 182,
+        "tries": 5,
+        "status": "solved",
+        "afterFreeze": true
+      }
+    ]
+  },
+  {
+    "rank": 109,
+    "team": "قاع هامور (NU)",
+    "solved": 3,
+    "penalty": 389,
+    "problems": [
+      {
+        "label": "A",
+        "time": 47,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 145,
+        "tries": 5,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": null,
+        "tries": 2,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "O",
+        "time": 97,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 110,
+    "team": "Out of Zag",
+    "solved": 3,
+    "penalty": 552,
+    "problems": [
+      {
+        "label": "A",
+        "time": 148,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 149,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": null,
+        "tries": 13,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "O",
+        "time": 215,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": true
+      }
+    ]
+  },
+  {
+    "rank": 111,
+    "team": "Nile_Navigators (NU)",
+    "solved": 3,
+    "penalty": 699,
+    "problems": [
+      {
+        "label": "A",
+        "time": 196,
+        "tries": 4,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "B",
+        "time": 197,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "G",
+        "time": null,
+        "tries": 2,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "O",
+        "time": 226,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": true
+      }
+    ]
+  },
+  {
+    "rank": 112,
+    "team": "Tactical chaos",
+    "solved": 3,
+    "penalty": 710,
+    "problems": [
+      {
+        "label": "A",
+        "time": 192,
+        "tries": 8,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "B",
+        "time": 192,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "G",
+        "time": null,
+        "tries": 3,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "O",
+        "time": 146,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "P",
+        "time": null,
+        "tries": 1,
+        "status": "incorrect",
+        "afterFreeze": true
+      }
+    ]
+  },
+  {
+    "rank": 113,
+    "team": "Parcellzy",
+    "solved": 2,
+    "penalty": 137,
+    "problems": [
+      {
+        "label": "A",
+        "time": 48,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": 49,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "E",
+        "time": null,
+        "tries": 3,
+        "status": "incorrect",
+        "afterFreeze": true
+      }
+    ]
+  },
+  {
+    "rank": 114,
+    "team": "EL-7ankalees (NU)",
+    "solved": 2,
+    "penalty": 235,
+    "problems": [
+      {
+        "label": "A",
+        "time": 126,
+        "tries": 3,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": null,
+        "tries": 2,
+        "status": "incorrect",
+        "afterFreeze": false
+      },
+      {
+        "label": "G",
+        "time": null,
+        "tries": 1,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "K",
+        "time": null,
+        "tries": 3,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "O",
+        "time": 69,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 115,
+    "team": "El mot5alzleen (NU)",
+    "solved": 2,
+    "penalty": 300,
+    "problems": [
+      {
+        "label": "A",
+        "time": 155,
+        "tries": 4,
+        "status": "solved",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": null,
+        "tries": 4,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "K",
+        "time": null,
+        "tries": 3,
+        "status": "incorrect",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 85,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 116,
+    "team": "Mojahedin",
+    "solved": 2,
+    "penalty": 466,
+    "problems": [
+      {
+        "label": "A",
+        "time": 193,
+        "tries": 6,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "B",
+        "time": null,
+        "tries": 3,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "G",
+        "time": null,
+        "tries": 2,
+        "status": "incorrect",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": null,
+        "tries": 2,
+        "status": "incorrect",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": 153,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 117,
+    "team": "The smashers of the [REDACTED]",
+    "solved": 2,
+    "penalty": 552,
+    "problems": [
+      {
+        "label": "A",
+        "time": 206,
+        "tries": 6,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "B",
+        "time": null,
+        "tries": 3,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "O",
+        "time": 226,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": true
+      }
+    ]
+  },
+  {
+    "rank": 118,
+    "team": "Milk&Moka (NU)",
+    "solved": 2,
+    "penalty": 558,
+    "problems": [
+      {
+        "label": "A",
+        "time": 231,
+        "tries": 7,
+        "status": "solved",
+        "afterFreeze": true
+      },
+      {
+        "label": "O",
+        "time": 187,
+        "tries": 2,
+        "status": "solved",
+        "afterFreeze": true
+      }
+    ]
+  },
+  {
+    "rank": 119,
+    "team": "اسال عني (NU)",
+    "solved": 1,
+    "penalty": 96,
+    "problems": [
+      {
+        "label": "A",
+        "time": null,
+        "tries": 4,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "O",
+        "time": 96,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 120,
+    "team": "Cache me if you can (NU)",
+    "solved": 1,
+    "penalty": 110,
+    "problems": [
+      {
+        "label": "A",
+        "time": null,
+        "tries": 8,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "O",
+        "time": 110,
+        "tries": 1,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 121,
+    "team": "B3on allah accepted (NU)",
+    "solved": 1,
+    "penalty": 231,
+    "problems": [
+      {
+        "label": "A",
+        "time": null,
+        "tries": 5,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "O",
+        "time": 171,
+        "tries": 4,
+        "status": "solved",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 122,
+    "team": "Quick Log-out (NU)",
+    "solved": 0,
+    "penalty": 0,
+    "problems": [
+      {
+        "label": "A",
+        "time": null,
+        "tries": 5,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "M",
+        "time": null,
+        "tries": 4,
+        "status": "incorrect",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 123,
+    "team": "ByteAlchemy (NU)",
+    "solved": 0,
+    "penalty": 0,
+    "problems": [
+      {
+        "label": "A",
+        "time": null,
+        "tries": 9,
+        "status": "incorrect",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": null,
+        "tries": 2,
+        "status": "incorrect",
+        "afterFreeze": false
+      },
+      {
+        "label": "M",
+        "time": null,
+        "tries": 1,
+        "status": "incorrect",
+        "afterFreeze": true
+      }
+    ]
+  },
+  {
+    "rank": 124,
+    "team": "S&A (NU)",
+    "solved": 0,
+    "penalty": 0,
+    "problems": [
+      {
+        "label": "C",
+        "time": null,
+        "tries": 5,
+        "status": "incorrect",
+        "afterFreeze": true
+      }
+    ]
+  },
+  {
+    "rank": 125,
+    "team": "Dragons(NU)",
+    "solved": 0,
+    "penalty": 0,
+    "problems": [
+      {
+        "label": "L",
+        "time": null,
+        "tries": 3,
+        "status": "incorrect",
+        "afterFreeze": true
+      }
+    ]
+  },
+  {
+    "rank": 126,
+    "team": "time wla zy kol sana",
+    "solved": 0,
+    "penalty": 0,
+    "problems": [
+      {
+        "label": "A",
+        "time": null,
+        "tries": 5,
+        "status": "incorrect",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": null,
+        "tries": 3,
+        "status": "incorrect",
+        "afterFreeze": true
+      }
+    ]
+  },
+  {
+    "rank": 127,
+    "team": "الحد الأدنى (NU)",
+    "solved": 0,
+    "penalty": 0,
+    "problems": [
+      {
+        "label": "O",
+        "time": null,
+        "tries": 1,
+        "status": "incorrect",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 128,
+    "team": "3okha we rabak yfokaha",
+    "solved": 0,
+    "penalty": 0,
+    "problems": [
+      {
+        "label": "G",
+        "time": null,
+        "tries": 8,
+        "status": "incorrect",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 129,
+    "team": "Elteran ely mesh hayga (NU)",
+    "solved": 0,
+    "penalty": 0,
+    "problems": [
+      {
+        "label": "A",
+        "time": null,
+        "tries": 13,
+        "status": "incorrect",
+        "afterFreeze": false
+      },
+      {
+        "label": "B",
+        "time": null,
+        "tries": 1,
+        "status": "incorrect",
+        "afterFreeze": false
+      },
+      {
+        "label": "K",
+        "time": null,
+        "tries": 1,
+        "status": "incorrect",
+        "afterFreeze": true
+      }
+    ]
+  },
+  {
+    "rank": 130,
+    "team": "Zero Day Coders (NU)",
+    "solved": 0,
+    "penalty": 0,
+    "problems": []
+  },
+  {
+    "rank": 131,
+    "team": "VortexX(NU)",
+    "solved": 0,
+    "penalty": 0,
+    "problems": [
+      {
+        "label": "G",
+        "time": null,
+        "tries": 6,
+        "status": "incorrect",
+        "afterFreeze": true
+      }
+    ]
+  },
+  {
+    "rank": 132,
+    "team": "El ghabez (NU)",
+    "solved": 0,
+    "penalty": 0,
+    "problems": [
+      {
+        "label": "A",
+        "time": null,
+        "tries": 6,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "B",
+        "time": null,
+        "tries": 1,
+        "status": "incorrect",
+        "afterFreeze": true
+      },
+      {
+        "label": "K",
+        "time": null,
+        "tries": 2,
+        "status": "incorrect",
+        "afterFreeze": false
+      }
+    ]
+  },
+  {
+    "rank": 133,
+    "team": "Shinzou wo Debugeyo (NU)",
+    "solved": 0,
+    "penalty": 0,
+    "problems": [
+      {
+        "label": "K",
+        "time": null,
+        "tries": 1,
+        "status": "incorrect",
+        "afterFreeze": false
+      },
+      {
+        "label": "O",
+        "time": null,
+        "tries": 4,
+        "status": "incorrect",
+        "afterFreeze": true
+      }
+    ]
+  }
+]

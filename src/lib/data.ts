@@ -133,8 +133,8 @@ export const PRIZES = {
   topRanked: [
     {
       title: "Championship",
-      caption: "Championship Trophy & Cash Prize",
-      images: ["/assets/trophy.png"],
+      caption: "Championship Trophy, Gold Medal & Cash Prize",
+      images: ["/assets/trophy.png", "/assets/MEDAL_GOLD.png"],
     },
     {
       title: "Gold Medal",
@@ -148,7 +148,7 @@ export const PRIZES = {
     },
     {
       title: "Bronze Medal",
-      caption: "Bronze Medal & Gift",
+      caption: "Bronze Medal, Cash Prize & Gift",
       images: ["/assets/MEDAL_BRONZE.png", "/assets/gift.png"],
     },
   ],

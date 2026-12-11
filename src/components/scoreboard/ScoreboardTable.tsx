@@ -23,10 +23,12 @@ export interface TeamScore {
 
 interface ScoreboardTableProps {
   data: TeamScore[];
+  problems?: readonly string[];
 }
 
-const ScoreboardTable = ({ data }: ScoreboardTableProps) => {
-  const problems = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O"];
+const DEFAULT_PROBLEMS = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O"];
+
+const ScoreboardTable = ({ data, problems = DEFAULT_PROBLEMS }: ScoreboardTableProps) => {
 
   return (
     <div className="w-full overflow-x-auto rounded-4xl border border-line bg-white shadow-xl mt-8">
