@@ -336,17 +336,17 @@ export function useRegistration() {
         if (!m.birth_date) return "Birth date is required.";
         const bDate = new Date(m.birth_date);
 
-        // "Strict up to 25 year before 1 feb 2026 and minimum at 12 years old"
-        // Max Age 25: Born on or after Feb 1, 2000
-        // Min Age 12: Born on or before Feb 1, 2014 (2026 - 12 = 2014)
+        // "Strict up to 25 years before 1 Feb 2027 and minimum 12 years old"
+        // Max Age 25: Born on or after Feb 1, 2001
+        // Min Age 12: Born on or before Feb 1, 2015 (2027 - 12 = 2015)
 
-        const minDate = new Date("2000-02-01");
-        const maxDate = new Date("2014-02-01");
+        const minDate = new Date("2001-02-01");
+        const maxDate = new Date("2015-02-01");
 
         if (isNaN(bDate.getTime())) return "Invalid date.";
 
-        if (bDate < minDate) return "Participant is too old. Must be born on or after Feb 1, 2000 (Max 25 years).";
-        if (bDate > maxDate) return "Participant is too young. Must be born on or before Feb 1, 2014 (Min 12 years).";
+        if (bDate < minDate) return "Participant is too old. Must be born on or after Feb 1, 2001 (Max 25 years).";
+        if (bDate > maxDate) return "Participant is too young. Must be born on or before Feb 1, 2015 (Min 12 years).";
       }
       if (key === "id_document") {
         if (m.id_document) {
