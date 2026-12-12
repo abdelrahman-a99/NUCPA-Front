@@ -3,7 +3,7 @@
 import { useEffect, useState, useCallback } from "react";
 import { useRouter, useParams } from "next/navigation";
 import { useAdmin } from "@/hooks/useAdmin";
-import { TeamDetails, COUNTRIES } from "@/lib/registration-data";
+import { TeamDetails, COUNTRIES } from "@/data/registration";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import PixelButton from "@/components/ui/PixelButton";

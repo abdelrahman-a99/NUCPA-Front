@@ -11,7 +11,7 @@ import {
   ABOUT_GALLERY_BY_YEAR,
   type AboutGalleryYear,
   SPONSORS,
-} from "@/lib/data";
+} from "@/data/content";
 
 export default function About() {
   const [selectedYear, setSelectedYear] = useState<AboutGalleryYear>("2026");

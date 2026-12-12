@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 function getBackendBaseUrl() {
   return process.env.NEXT_PUBLIC_NUCPA_API_BASE_URL || "http://127.0.0.1:8000";
@@ -16,24 +16,32 @@ export function useGoogleLogin({ onSuccess }: UseGoogleLoginProps = {}) {
   const authPopupRef = useRef<Window | null>(null);
   const pollTimerRef = useRef<NodeJS.Timeout | null>(null);
   const channelRef = useRef<BroadcastChannel | null>(null);
+  const isActiveRef = useRef(false);
+  const onSuccessRef = useRef(onSuccess);
+  const messageListenerRef = useRef<((event: MessageEvent) => void) | null>(null);
+  const storageListenerRef = useRef<((event: StorageEvent) => void) | null>(null);
 
   useEffect(() => {
-    return () => {
-      if (pollTimerRef.current) clearInterval(pollTimerRef.current);
-      if (channelRef.current) channelRef.current.close();
-      window.removeEventListener("storage", handleStorageEvent);
-      window.removeEventListener("message", handleMessage);
-    };
-  }, []);
+    onSuccessRef.current = onSuccess;
+  }, [onSuccess]);
 
-  function cleanup() {
-    console.log("[useGoogleLogin] Cleanup triggered.");
+  const cleanup = useCallback(() => {
+    isActiveRef.current = false;
+
     if (pollTimerRef.current) {
       clearInterval(pollTimerRef.current);
       pollTimerRef.current = null;
     }
-    window.removeEventListener("message", handleMessage);
-    window.removeEventListener("storage", handleStorageEvent);
+
+    if (messageListenerRef.current) {
+      window.removeEventListener("message", messageListenerRef.current);
+      messageListenerRef.current = null;
+    }
+
+    if (storageListenerRef.current) {
+      window.removeEventListener("storage", storageListenerRef.current);
+      storageListenerRef.current = null;
+    }
 
     if (channelRef.current) {
       channelRef.current.close();
@@ -44,49 +52,37 @@ export function useGoogleLogin({ onSuccess }: UseGoogleLoginProps = {}) {
       authPopupRef.current.close();
       authPopupRef.current = null;
     }
-  }
+  }, []);
 
-  function handleSuccess() {
-    console.log("[useGoogleLogin] Login SUCCESS detected.");
+  useEffect(() => {
+    return () => {
+      cleanup();
+    };
+  }, [cleanup]);
+
+  const handleSuccess = useCallback(() => {
     localStorage.removeItem("nucpa_auth_signal");
     cleanup();
     setIsLoading(false);
-    if (onSuccess) onSuccess();
-  }
+    if (onSuccessRef.current) onSuccessRef.current();
+  }, [cleanup]);
 
-  function handleError(msg: string) {
-    console.error("[useGoogleLogin] Login ERROR detected:", msg);
-    localStorage.removeItem("nucpa_auth_signal");
+  const handleError = useCallback(
+    (msg: string) => {
+      console.error("[useGoogleLogin] Login error:", msg);
+      localStorage.removeItem("nucpa_auth_signal");
+      cleanup();
+      setIsLoading(false);
+      setError(msg);
+    },
+    [cleanup]
+  );
+
+  const login = useCallback(() => {
     cleanup();
-    setIsLoading(false);
-    setError(msg);
-  }
-
-  function handleStorageEvent(event: StorageEvent) {
-    if (event.key === "nucpa_auth_signal" && event.newValue) {
-      try {
-        const signal = JSON.parse(event.newValue);
-        if (signal.type === "success") {
-          handleSuccess();
-        } else if (signal.type === "error") {
-          handleError(signal.message);
-        }
-      } catch (e) {
-        console.error("[useGoogleLogin] Failed to parse storage signal:", e);
-      }
-    }
-  }
-
-  function handleMessage(event: MessageEvent) {
-    if (event.data?.type === "NUCPA_AUTH_SUCCESS") {
-      console.log("[useGoogleLogin] Received success signal via postMessage.");
-      handleSuccess();
-    }
-  }
-
-  function login() {
     setError(null);
     setIsLoading(true);
+    isActiveRef.current = true;
     localStorage.removeItem("nucpa_auth_signal");
 
     const backendBase = getBackendBaseUrl();
@@ -94,8 +90,6 @@ export function useGoogleLogin({ onSuccess }: UseGoogleLoginProps = {}) {
     const successUrl = `/registration/auth/google/success/?mode=popup&frontend=${encodeURIComponent(window.location.origin)}`;
     const encodedSuccessUrl = encodeURIComponent(successUrl);
     const url = `${backendBase}/accounts/google/login/?next=${encodedSuccessUrl}`;
-
-    console.log("[useGoogleLogin] Opening popup:", url);
 
     const w = 520;
     const h = 680;
@@ -109,64 +103,73 @@ export function useGoogleLogin({ onSuccess }: UseGoogleLoginProps = {}) {
     );
 
     if (!authPopupRef.current) {
+      isActiveRef.current = false;
       setIsLoading(false);
       setError("Popup blocked. Please allow popups and try again.");
       return;
     }
 
-    window.addEventListener("message", handleMessage);
-    window.addEventListener("storage", handleStorageEvent);
+    const onMessage = (event: MessageEvent) => {
+      if (event.data?.type === "NUCPA_AUTH_SUCCESS") {
+        handleSuccess();
+      }
+    };
+
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === "nucpa_auth_signal" && event.newValue) {
+        try {
+          const signal = JSON.parse(event.newValue);
+          if (signal.type === "success") {
+            handleSuccess();
+          } else if (signal.type === "error") {
+            handleError(signal.message);
+          }
+        } catch (e) {
+          console.error("[useGoogleLogin] Failed to parse storage signal:", e);
+        }
+      }
+    };
+
+    messageListenerRef.current = onMessage;
+    storageListenerRef.current = onStorage;
+    window.addEventListener("message", onMessage);
+    window.addEventListener("storage", onStorage);
 
     try {
       channelRef.current = new BroadcastChannel("nucpa_auth_channel");
       channelRef.current.onmessage = (event) => {
         if (event.data?.type === "NUCPA_AUTH_SUCCESS") {
-          console.log("[useGoogleLogin] Received success signal via BroadcastChannel.");
           handleSuccess();
         }
       };
-    } catch (e) {
-      console.warn("[useGoogleLogin] BroadcastChannel not supported.");
+    } catch {
+      // BroadcastChannel not supported; fallback listeners remain active.
     }
 
     pollTimerRef.current = setInterval(() => {
-      // Check for localStorage signal constantly (in case storage event was missed)
       const signalRaw = localStorage.getItem("nucpa_auth_signal");
       if (signalRaw) {
         try {
           const signal = JSON.parse(signalRaw);
           if (signal.type === "success") {
-            console.log("[useGoogleLogin] Polling found SUCCESS signal.");
             handleSuccess();
             return;
           } else if (signal.type === "error") {
-            // ... error handling
+            handleError(signal.message || "Authentication failed.");
+            return;
           }
-        } catch (e) {
-          // ignore
+        } catch {
+          // ignore malformed storage values
         }
       }
 
       if (authPopupRef.current && authPopupRef.current.closed) {
-        console.log("[useGoogleLogin] Popup closed. Checking for final signal...");
-        // Give a small grace period or check one last time?
-        // We already checked above. If no signal led yet, we assume user closed it manually OR
-        // the callback wrote the signal but we missed the event.
-
-        // Let's do a double check with a slight delay before giving up? 
-        // Or just fail.
-
-        // Use a counter or timestamp to wait a bit after closure? 
-        // For now, let's just cleanup if we really didn't see anything.
-
-        if (!isLoading) return; // already handled
-
-        console.log("[useGoogleLogin] Popup closed without signal (or handled elsewhere).");
+        if (!isActiveRef.current) return;
         cleanup();
         setIsLoading(false);
       }
     }, 500);
-  }
+  }, [cleanup, handleError, handleSuccess]);
 
   return { login, isLoading, error };
 }

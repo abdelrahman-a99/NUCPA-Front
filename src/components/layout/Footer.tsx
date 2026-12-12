@@ -15,7 +15,7 @@ export default function Footer() {
         <div className="flex flex-col items-center gap-3 lg:gap-2">
           <Link href="/">
             <Image
-              src="/assets/logo_2.png"
+              src="/assets/logo.png"
               alt="NUCPA"
               width={100}
               height={48}
@@ -23,9 +23,13 @@ export default function Footer() {
             />
           </Link>
 
-          <div className="flex flex-wrap items-center justify-center gap-4 lg:gap-20 text-[12px] lg:text-[16px] font-semibold opacity-80">
+          <div className="flex flex-wrap items-center justify-center gap-4 lg:gap-14 text-[12px] lg:text-[16px] font-semibold opacity-80">
             {NAV_ITEMS.map((item) => {
-              const href = isHome ? item.href : `/${item.href}`;
+              const href = item.href.startsWith("/")
+                ? item.href
+                : isHome
+                  ? item.href
+                  : `/${item.href}`;
               return (
                 <Link key={item.href} href={href} className="hover:opacity-100">
                   {item.label}
@@ -36,13 +40,13 @@ export default function Footer() {
 
           <div className="flex items-center gap-8 opacity-80">
             <a href="https://www.facebook.com/profile.php?id=61585629425649" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="hover:opacity-100">
-              <img src="/assets/icon-facebook.svg" alt="" className="h-6 lg:h-8 w-6 lg:w-8" />
+              <Image src="/assets/icon-facebook.svg" alt="" width={32} height={32} className="h-6 lg:h-8 w-6 lg:w-8" />
             </a>
             <a href="https://www.linkedin.com/showcase/nucpa/posts/?feedView=all" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="hover:opacity-100">
-              <img src="/assets/icon-linkedin.svg" alt="" className="h-6 lg:h-8 w-6 lg:w-8" />
+              <Image src="/assets/icon-linkedin.svg" alt="" width={32} height={32} className="h-6 lg:h-8 w-6 lg:w-8" />
             </a>
             <a href="https://www.instagram.com/nucpacompetition/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="hover:opacity-100">
-              <img src="/assets/icon-instagram.svg" alt="" className="h-6 lg:h-8 w-6 lg:w-8" />
+              <Image src="/assets/icon-instagram.svg" alt="" width={32} height={32} className="h-6 lg:h-8 w-6 lg:w-8" />
             </a>
             <a href="mailto:contactnucpa@gmail.com" aria-label="Email" className="hover:opacity-100" title="contactnucpa@gmail.com">
               <svg xmlns="http://www.w3.org/2000/svg" className="h-6 lg:h-8 w-6 lg:w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>

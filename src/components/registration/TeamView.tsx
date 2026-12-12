@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { TeamDetails, COUNTRIES } from "@/lib/registration-data";
+import { TeamDetails, COUNTRIES } from "@/data/registration";
 import PixelButton from "@/components/ui/PixelButton";
 import InfoRow from "./InfoRow";
 import HandleBadge from "./HandleBadge";

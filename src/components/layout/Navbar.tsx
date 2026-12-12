@@ -66,7 +66,7 @@ export default function Navbar({
         <Link href="/" className="flex items-center gap-3">
           {/* Logo */}
           <Image
-            src="/assets/logo_2.png"
+            src="/assets/logo.png"
             alt="NUCPA"
             width={120}
             height={64}
@@ -75,16 +75,19 @@ export default function Navbar({
           />
         </Link>
 
-        <nav className="hidden md:flex items-center gap-6 lg:gap-10 text-[14px]">
+        <nav className="hidden md:flex items-center gap-4 lg:gap-6 text-[14px]">
           {NAV_ITEMS.map((item) => {
-            const isActive = isHome && item.href === active;
-            const href = isHome ? item.href : `/${item.href}`;
+            const isRoute = item.href.startsWith("/");
+            const isActive = isRoute
+              ? pathname === item.href
+              : isHome && item.href === active;
+            const href = isRoute ? item.href : isHome ? item.href : `/${item.href}`;
             return (
               <Link
                 key={item.href}
                 href={href}
                 className={cn(
-                  "px-6 lg:px-8 py-2 rounded-full transition border text-center min-w-max",
+                  "px-5 lg:px-7 py-2 rounded-full transition border text-center min-w-max",
                   isActive
                     ? "bg-teal text-white border-transparent shadow-soft"
                     : "bg-bg/40 text-ink border-transparent hover:bg-red hover:text-white hover:border-line"
@@ -165,8 +168,11 @@ export default function Navbar({
 
           <nav className="flex flex-col gap-4 items-start">
             {NAV_ITEMS.map((item) => {
-              const href = isHome ? item.href : `/${item.href}`;
-              const isActive = isHome && item.href === active;
+              const isRoute = item.href.startsWith("/");
+              const href = isRoute ? item.href : isHome ? item.href : `/${item.href}`;
+              const isActive = isRoute
+                ? pathname === item.href
+                : isHome && item.href === active;
               return (
                 <Link
                   key={item.href}

@@ -1,8 +1,8 @@
 import React from "react";
 import { TeamScore } from "@/components/scoreboard/ScoreboardTable";
 import ScoreboardClient from "@/components/scoreboard/ScoreboardClient";
-import scoreboard2026Data from "@/lib/data/scoreboard.json";
-import scoreboard2025Data from "@/lib/data/scoreboard-2025.json";
+import scoreboard2026Data from "@/data/scoreboard-2026.json";
+import scoreboard2025Data from "@/data/scoreboard-2025.json";
 import { Metadata } from "next";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";

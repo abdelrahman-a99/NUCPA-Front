@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { TeamDetails } from "@/lib/registration-data";
+import { TeamDetails } from "@/data/registration";
 import PixelButton from "@/components/ui/PixelButton";
 import { parseErrorMessage } from "@/utils/errorHelpers";
 import Image from "next/image";
@@ -267,7 +267,7 @@ export default function AttendanceConfirmation({
                             <div className="p-4 bg-white border-2 border-line rounded-2xl shadow-sm">
                                 <div className="relative w-full max-w-lg mx-auto aspect-[16/9] rounded-xl overflow-hidden">
                                     <Image
-                                        src="/tshirt-design.png"
+                                        src="/assets/merch/tshirt-design.png"
                                         alt="NUCPA 2026 Contestant T-Shirt Design"
                                         fill
                                         className="object-contain"

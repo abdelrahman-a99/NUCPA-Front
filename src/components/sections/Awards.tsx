@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useMemo, useState } from "react";
 import { cn } from "@/lib/cn";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { AWARD_TABS, PRIZES } from "@/lib/data";
+import { AWARD_TABS, PRIZES } from "@/data/content";
 
 type TabKey = (typeof AWARD_TABS)[number]["key"];
 

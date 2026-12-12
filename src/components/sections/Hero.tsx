@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import PixelButton from "@/components/ui/PixelButton";
-import { TIMELINE_ITEMS } from "@/lib/data";
+import { TIMELINE_ITEMS } from "@/data/content";
 import {
   REGISTRATION_CLOSE_ISO,
   REGISTRATION_OPEN_ISO,
@@ -144,7 +144,7 @@ export default function Hero() {
 
           <div className="flex items-center justify-end">
             <Image
-              src="/assets/Dots_Octopus.png"
+              src="/assets/dots-octopus.png"
               alt="Hero character - Octopus with laptop"
               width={480}
               height={480}

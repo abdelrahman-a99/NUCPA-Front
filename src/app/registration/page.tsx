@@ -5,7 +5,7 @@ import Footer from "@/components/layout/Footer";
 import PixelButton from "@/components/ui/PixelButton";
 import TeamView from "@/components/registration/TeamView";
 import RegistrationForm from "@/components/registration/RegistrationForm";
-import RegistrationMaintenance, { MAINTENANCE_MODE } from "@/components/MaintenanceWrapper";
+import RegistrationMaintenance, { MAINTENANCE_MODE } from "@/components/registration/RegistrationMaintenance";
 import { useRegistration } from "@/hooks/useRegistration";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";

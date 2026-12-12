@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import { TeamDetails } from "@/lib/registration-data";
+import { TeamDetails } from "@/data/registration";
 
 export function useAdmin() {
     const [isAdmin, setIsAdmin] = useState<boolean | null>(null);
