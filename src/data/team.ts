@@ -33,6 +33,7 @@ export const TEAM_PROFILES: Record<string, PersonProfile> = {
   "doaa-mahdy": {
     id: "doaa-mahdy",
     name: "Doaa Mahdy",
+    image: "/assets/team/doaa-mahdy.webp",
     linkedin: "https://www.linkedin.com/in/doaa-agha/",
   },
   "zaynab-essam": {
@@ -92,6 +93,7 @@ export const TEAM_PROFILES: Record<string, PersonProfile> = {
   "eyad-ahmed": {
     id: "eyad-ahmed",
     name: "Eyad Ahmed",
+    image: "/assets/team/eyad-ahmed.webp",
     linkedin: "https://www.linkedin.com/in/eyad-ahmed-abdelkareem/",
   },
   "habiba-hisham": {
@@ -149,6 +151,7 @@ export const TEAM_PROFILES: Record<string, PersonProfile> = {
   "abdelrahman-el-sisi": {
     id: "abdelrahman-el-sisi",
     name: "Abdelrahman El-Sisi",
+    image: "/assets/team/abdelrahman-el-sisi.webp",
   },
   "malak-shams": {
     id: "malak-shams",
