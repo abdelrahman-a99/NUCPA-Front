@@ -9,6 +9,7 @@ export function useAdmin() {
     const [error, setError] = useState<string | null>(null);
     const [teams, setTeams] = useState<TeamDetails[]>([]);
     const [registrationOpen, setRegistrationOpen] = useState<boolean | null>(null);
+    const [autoRegistrationSchedule, setAutoRegistrationSchedule] = useState<boolean | null>(null);
     const [attendanceConfirmationOpen, setAttendanceConfirmationOpen] = useState<boolean | null>(null);
 
     const checkAdminStatus = useCallback(async () => {
@@ -178,6 +179,7 @@ export function useAdmin() {
             if (res.ok) {
                 const data = await res.json();
                 setRegistrationOpen(data.registration_open);
+                setAutoRegistrationSchedule(data.auto_registration_schedule ?? null);
                 setAttendanceConfirmationOpen(data.attendance_confirmation_open ?? false);
             }
         } catch (e) {
@@ -185,15 +187,24 @@ export function useAdmin() {
         }
     }, []);
 
-    const toggleRegistration = async () => {
+    const toggleRegistration = async (mode?: "auto") => {
         setError(null);
         try {
             const res = await fetch("/api/registration/toggle-registration", {
                 method: "POST",
+                ...(mode === "auto"
+                    ? {
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ mode: "auto" }),
+                    }
+                    : {}),
             });
             if (!res.ok) throw new Error("Failed to toggle registration");
             const data = await res.json();
             setRegistrationOpen(data.registration_open);
+            if (typeof data.auto_registration_schedule === "boolean") {
+                setAutoRegistrationSchedule(data.auto_registration_schedule);
+            }
             return data;
         } catch (e: any) {
             setError(e.message);
@@ -223,6 +234,7 @@ export function useAdmin() {
         error,
         teams,
         registrationOpen,
+        autoRegistrationSchedule,
         attendanceConfirmationOpen,
         login,
         checkAdminStatus,

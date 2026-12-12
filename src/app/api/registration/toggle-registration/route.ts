@@ -33,12 +33,17 @@ export async function POST(req: Request) {
     }
 
     const url = `${backendBase()}/registration/toggle-registration/`;
+    const rawBody = await req.text().catch(() => "");
 
     const makeRequest = async (accessToken?: string) => {
         const headers = new Headers();
         if (accessToken) headers.set("Authorization", `Bearer ${accessToken}`);
         headers.set("Content-Type", "application/json");
-        return fetch(url, { method: "POST", headers });
+        return fetch(url, {
+            method: "POST",
+            headers,
+            ...(rawBody ? { body: rawBody } : {}),
+        });
     };
 
     let res = await makeRequest(access);
