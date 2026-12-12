@@ -41,7 +41,7 @@ const formatDate = (dateStr: string) => {
 };
 
 export default function AdminDashboardPage() {
-    const { isAdmin, isLoading, teams, fetchTeams, updateTeamStatus, deleteTeam, checkAdminStatus, registrationOpen, attendanceConfirmationOpen, fetchRegistrationStatus, toggleRegistration, toggleAttendanceConfirmation } = useAdmin();
+    const { isAdmin, isLoading, teams, fetchTeams, updateTeamStatus, deleteTeam, checkAdminStatus, registrationOpen, autoRegistrationSchedule, attendanceConfirmationOpen, fetchRegistrationStatus, toggleRegistration, toggleAttendanceConfirmation } = useAdmin();
     const [search, setSearch] = useState("");
     const [isExporting, setIsExporting] = useState(false);
 
@@ -500,7 +500,10 @@ export default function AdminDashboardPage() {
                             <button
                                 onClick={async () => {
                                     const action = registrationOpen ? "CLOSE" : "OPEN";
-                                    if (confirm(`Are you sure you want to ${action} registration?`)) {
+                                    const autoWarning = autoRegistrationSchedule
+                                        ? " This will switch registration from AUTO schedule to MANUAL override."
+                                        : "";
+                                    if (confirm(`Are you sure you want to manually ${action} registration?${autoWarning}`)) {
                                         await toggleRegistration();
                                     }
                                 }}
@@ -511,6 +514,13 @@ export default function AdminDashboardPage() {
                                         : "border-red-400 text-red-700 bg-red-50 hover:bg-red-100 hover:border-red-500"
                                     }`}
                                 disabled={registrationOpen === null}
+                                title={
+                                    autoRegistrationSchedule === true
+                                        ? "Controlled automatically by timeline schedule (click to manually override)"
+                                        : autoRegistrationSchedule === false
+                                            ? "Manual override active (click to toggle)"
+                                            : undefined
+                                }
                             >
                                 <span className="relative flex h-2.5 w-2.5">
                                     {registrationOpen ? (
@@ -522,8 +532,31 @@ export default function AdminDashboardPage() {
                                         <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500" />
                                     )}
                                 </span>
-                                {registrationOpen === null ? "LOADING..." : registrationOpen ? "REG OPEN" : "REG CLOSED"}
+                                {registrationOpen === null
+                                    ? "LOADING..."
+                                    : `${registrationOpen ? "REG OPEN" : "REG CLOSED"}${
+                                        autoRegistrationSchedule === true
+                                            ? " (AUTO)"
+                                            : autoRegistrationSchedule === false
+                                                ? " (MANUAL)"
+                                                : ""
+                                    }`}
                             </button>
+
+                            {/* Restore Automatic Registration Schedule Button (only shown during manual override) */}
+                            {autoRegistrationSchedule === false && (
+                                <button
+                                    onClick={async () => {
+                                        if (confirm("Restore automatic registration schedule (Dec 15, 2026 – Feb 2, 2027)?")) {
+                                            await toggleRegistration("auto");
+                                        }
+                                    }}
+                                    className="hidden md:flex items-center gap-2 px-4 py-2 rounded-lg font-pixel text-xs transition-all duration-200 border-2 border-amber-400 text-amber-800 bg-amber-50 hover:bg-amber-100 hover:border-amber-500"
+                                    title="Re-enable automatic registration open/close schedule"
+                                >
+                                    ↺ RESTORE AUTO
+                                </button>
+                            )}
 
                             {/* Attendance Confirmation Toggle Button */}
                             <button

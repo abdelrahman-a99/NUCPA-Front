@@ -2,6 +2,7 @@ import "./globals.css";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://nucpa.org"),
   title: "NUCPA - Join the Competitive Programming Arena",
   description: "Egypt's largest student-led problem-solving competition. Join 300+ teams and compete for glory at Nile University.",
   keywords: ["NUCPA", "Competitive Programming", "Egypt", "Nile University", "Coding Contest", "ICPC"],
