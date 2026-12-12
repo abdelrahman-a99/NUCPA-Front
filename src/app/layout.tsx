@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     siteName: "NUCPA",
     images: [
       {
-        url: "/assets/logo_2.png",
+        url: "/assets/logo.png",
         width: 1200,
         height: 630,
         alt: "NUCPA Hero Image",
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "NUCPA - Join the Competitive Programming Arena",
     description: "Egypt's largest student-led problem-solving competition.",
-    images: ["/assets/logo_2.png"],
+    images: ["/assets/logo.png"],
   },
 };
 

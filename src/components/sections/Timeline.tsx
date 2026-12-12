@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { cn } from "@/lib/cn";
-import { TIMELINE_ITEMS } from "@/lib/data";
+import { TIMELINE_ITEMS } from "@/data/content";
 
 export default function Timeline() {
   const [nowMs, setNowMs] = useState<number | null>(null);
@@ -64,9 +65,11 @@ export default function Timeline() {
                       {/* Title + Balloon Wrapper */}
                       <div className="relative">
                         {isLast && (
-                          <img
-                            src="/assets/ballon_pink.png"
+                          <Image
+                            src="/assets/balloon-pink.png"
                             alt=""
+                            width={96}
+                            height={96}
                             className={cn(
                               "absolute -top-12 sm:top-7 -translate-y-1/2 w-16 sm:w-24 h-auto pixelated select-none",
                               // Desktop balloon

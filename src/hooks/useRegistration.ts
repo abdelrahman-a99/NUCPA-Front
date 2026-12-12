@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from "react";
-import { MemberDraft, TeamDetails } from "@/lib/registration-data";
-import { PHONE_CODES } from "@/lib/phone-data";
+import { MemberDraft, TeamDetails } from "@/data/registration";
+import { PHONE_CODES } from "@/data/phone";
 import { useGoogleLogin } from "@/hooks/useGoogleLogin";
 import { parseErrorMessage } from "@/utils/errorHelpers";
 
@@ -252,7 +252,7 @@ export function useRegistration() {
         // 2. Get mask
         // 3. Count expected digits
 
-        // We need PHONE_CODES. Let's assume it's imported as `import { PHONE_CODES } from "@/lib/phone-data";`
+        // We need PHONE_CODES. Let's assume it's imported as `import { PHONE_CODES } from "@/data/phone";`
 
         const sortedCodes = [...PHONE_CODES].sort((a, b) => b.code.length - a.code.length);
         let matchedCode = sortedCodes.find(c => raw.startsWith(c.code));

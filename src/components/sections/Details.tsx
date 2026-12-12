@@ -4,7 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import SectionHeader from "@/components/ui/SectionHeader";
 import { cn } from "@/lib/cn";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { CARDS } from "@/lib/data";
+import { CARDS } from "@/data/content";
 
 export default function Details() {
   const [active, setActive] = useState<typeof CARDS[number]["key"]>(CARDS[0].key);

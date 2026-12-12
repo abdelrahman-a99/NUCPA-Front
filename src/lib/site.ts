@@ -1,8 +1,9 @@
-import { TIMELINE_ITEMS, type TimelineItem } from "@/lib/data";
+import { TIMELINE_ITEMS, type TimelineItem } from "@/data/content";
 
 export const NAV_ITEMS = [
   { label: "HOME", href: "#home" },
   { label: "SCOREBOARD", href: "/scoreboard" },
+  { label: "TEAM", href: "/team" },
   { label: "ABOUT NUCPA", href: "#about" },
   { label: "DETAILS", href: "#details" },
   { label: "CONTACT US", href: "#contact" },

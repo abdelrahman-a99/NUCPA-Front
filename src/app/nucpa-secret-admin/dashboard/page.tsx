@@ -8,7 +8,7 @@ import Footer from "@/components/layout/Footer";
 import PixelButton from "@/components/ui/PixelButton";
 import Link from "next/link";
 import { cn } from "@/lib/cn";
-import { UNIVERSITY_CHOICES } from "@/lib/registration-data";
+import { UNIVERSITY_CHOICES } from "@/data/registration";
 import {
     PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend,
     BarChart, Bar, XAxis, YAxis, CartesianGrid, LabelList

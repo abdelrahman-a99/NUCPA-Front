@@ -1,5 +1,5 @@
 import React from "react";
-import { MemberDraft } from "@/lib/registration-data";
+import { MemberDraft } from "@/data/registration";
 import PixelButton from "@/components/ui/PixelButton";
 import Field from "./Field";
 import MemberForm from "./MemberForm";
