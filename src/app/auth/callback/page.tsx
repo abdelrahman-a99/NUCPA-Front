@@ -40,8 +40,10 @@ export default function AuthCallbackPage() {
         if (tokenB64) {
           let payloadStr;
           try {
-            // Use a more robust base64 decoding (standard + URL-safe)
-            const base64 = tokenB64.replace(/-/g, "+").replace(/_/g, "/");
+            // Use a more robust base64 decoding (standard + URL-safe + '+' decoded as space)
+            const rawBase64 = tokenB64.replace(/ /g, "+").replace(/-/g, "+").replace(/_/g, "/");
+            const pad = rawBase64.length % 4;
+            const base64 = pad ? rawBase64 + "=".repeat(4 - pad) : rawBase64;
             payloadStr = atob(base64);
           } catch (e) {
             throw new Error("Failed to decode base64 token: " + (e as Error).message);
@@ -123,6 +125,12 @@ export default function AuthCallbackPage() {
 
           console.log("[Callback] Closing popup in 1 second...");
           setTimeout(() => window.close(), 1000);
+          // Fallback: if browser blocks window.close() (e.g. mobile / COOP tab), redirect directly
+          setTimeout(() => {
+            if (!window.closed) {
+              router.replace("/registration");
+            }
+          }, 1800);
         } else {
           router.push("/registration");
         }
