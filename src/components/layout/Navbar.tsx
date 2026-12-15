@@ -23,7 +23,13 @@ export default function Navbar({
 
   const isHome = pathname === "/";
 
-  const ids = useMemo(() => NAV_ITEMS.map((i) => i.href.replace("#", "")), []);
+  const ids = useMemo(
+    () =>
+      NAV_ITEMS.filter((i) => i.href.startsWith("#")).map((i) =>
+        i.href.replace("#", "")
+      ),
+    []
+  );
 
   useEffect(() => {
     if (!isHome) {
@@ -32,12 +38,12 @@ export default function Navbar({
     }
 
     const handler = () => {
-      const scrollY = window.scrollY + 120; // offset for navbar
+      const scrollY = window.scrollY + 140; // offset for navbar
       let current = "#home";
       for (const id of ids) {
         const el = document.getElementById(id);
         if (!el) continue;
-        const top = el.offsetTop;
+        const top = el.getBoundingClientRect().top + window.scrollY;
         if (scrollY >= top) {
           current = `#${id}`;
         }

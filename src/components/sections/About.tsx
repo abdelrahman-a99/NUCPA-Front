@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import SectionHeader from "@/components/ui/SectionHeader";
+import TeamSwitch from "@/components/sections/TeamSwitch";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/cn";
 import {
@@ -182,6 +183,9 @@ export default function About() {
             </div>
           </div>
         </div>
+
+        {/* Our Team — Interactive Switch Showcase */}
+        <TeamSwitch />
 
         {/* Sponsors */}
         <div className="mt-14 overflow-hidden">
