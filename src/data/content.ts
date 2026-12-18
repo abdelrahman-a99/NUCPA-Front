@@ -89,7 +89,7 @@ export const CARDS = [
   {
     key: "volunteering",
     title: "VOLUNTEERING OPPORTUNITIES",
-    body: "Volunteering is open to everyone. Volunteers may assist with registration, lab setup, team support, contest monitoring, and the awards ceremony. To apply, follow the official page and wait for the volunteer registration announcement. Volunteers receive certificates and special perks.",
+    body: "Volunteering will open soon. Volunteers may assist with registration, lab setup, team support, contest monitoring, and the awards ceremony. To apply, follow the official page and wait for the volunteer registration announcement. Volunteers receive certificates and special perks.",
     tone: "teal2",
   },
 ] as const;
