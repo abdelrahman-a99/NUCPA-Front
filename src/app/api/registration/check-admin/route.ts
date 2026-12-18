@@ -49,7 +49,7 @@ export async function GET(req: Request) {
         res = await makeRequest(tokens.access);
 
         const data = await res.json();
-        const out = NextResponse.json(data);
+        const out = NextResponse.json(data, { status: res.status });
         out.cookies.set(COOKIE_ACCESS, tokens.access, { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/", maxAge: 60 * 60 * 2 });
         if (tokens.refresh) {
             out.cookies.set(COOKIE_REFRESH, tokens.refresh, { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/", maxAge: 60 * 60 * 2 });

@@ -3,8 +3,15 @@
 import { useState, useCallback } from "react";
 import { TeamDetails } from "@/data/registration";
 
+export type DashboardRole = "ADMIN" | "STAFF";
+
 export function useAdmin() {
     const [isAdmin, setIsAdmin] = useState<boolean | null>(null);
+    const [adminRole, setAdminRole] = useState<DashboardRole | null>(null);
+    const [adminEmail, setAdminEmail] = useState<string | null>(null);
+    const [canDeleteTeam, setCanDeleteTeam] = useState<boolean>(false);
+    const [canToggleRegistration, setCanToggleRegistration] = useState<boolean>(false);
+    const [canToggleAttendance, setCanToggleAttendance] = useState<boolean>(false);
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const [teams, setTeams] = useState<TeamDetails[]>([]);
@@ -18,55 +25,45 @@ export function useAdmin() {
             const res = await fetch("/api/registration/check-admin/");
             if (res.ok) {
                 const data = await res.json();
-                setIsAdmin(data.is_admin);
+                setIsAdmin(Boolean(data.is_admin));
+                setAdminRole(data.role === "ADMIN" || data.role === "STAFF" ? data.role : null);
+                setAdminEmail(data.email || null);
+                setCanDeleteTeam(Boolean(data.can_delete_team));
+                setCanToggleRegistration(Boolean(data.can_toggle_registration));
+                setCanToggleAttendance(Boolean(data.can_toggle_attendance));
             } else {
                 setIsAdmin(false);
+                setAdminRole(null);
+                setAdminEmail(null);
+                setCanDeleteTeam(false);
+                setCanToggleRegistration(false);
+                setCanToggleAttendance(false);
             }
-        } catch (e) {
+        } catch {
             setIsAdmin(false);
+            setAdminRole(null);
+            setAdminEmail(null);
+            setCanDeleteTeam(false);
+            setCanToggleRegistration(false);
+            setCanToggleAttendance(false);
         } finally {
             setIsLoading(false);
         }
     }, []);
 
-    const login = async (username: string, password: string) => {
-        setIsLoading(true);
-        setError(null);
+    const logout = useCallback(async () => {
         try {
-            // 1. Get tokens from backend
-            const res = await fetch(`${process.env.NEXT_PUBLIC_NUCPA_API_BASE_URL || "http://127.0.0.1:8000"}/token/`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ username, password }),
-            });
-
-            if (!res.ok) {
-                throw new Error("Invalid username or password");
-            }
-
-            const { access, refresh } = await res.json();
-
-            // 2. Store tokens via frontend proxy API
-            const storeRes = await fetch("/api/auth/store-admin", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ access, refresh }),
-            });
-
-            if (!storeRes.ok) {
-                throw new Error("Failed to store session. Please try again.");
-            }
-
-            // 3. Verify admin status
-            await checkAdminStatus();
-            return true;
-        } catch (e: any) {
-            setError(e.message);
-            return false;
+            await fetch("/api/auth/logout-admin", { method: "POST" });
         } finally {
-            setIsLoading(false);
+            setIsAdmin(false);
+            setAdminRole(null);
+            setAdminEmail(null);
+            setCanDeleteTeam(false);
+            setCanToggleRegistration(false);
+            setCanToggleAttendance(false);
+            setTeams([]);
         }
-    };
+    }, []);
 
     const fetchTeams = useCallback(async (
         search?: string,
@@ -111,8 +108,8 @@ export function useAdmin() {
             if (!res.ok) throw new Error("Failed to fetch teams");
             const data = await res.json();
             setTeams(data);
-        } catch (e: any) {
-            setError(e.message);
+        } catch (e: unknown) {
+            setError(e instanceof Error ? e.message : "Failed to fetch teams");
         } finally {
             setIsLoading(false);
         }
@@ -148,14 +145,15 @@ export function useAdmin() {
             const updatedTeam = await res.json();
             setTeams(prev => prev.map(t => t.id === teamId ? { ...t, ...updatedTeam } : t));
             return true;
-        } catch (e: any) {
-            setError(e.message);
+        } catch (e: unknown) {
+            setError(e instanceof Error ? e.message : "Failed to update team");
             return false;
         }
     };
 
     const deleteTeam = async (teamId: number) => {
-        if (!window.confirm("Are you sure you want to PERMANENTLY delete this team? This cannot be undone.")) return;
+        if (!canDeleteTeam) return false;
+        if (!window.confirm("Are you sure you want to PERMANENTLY delete this team? This cannot be undone.")) return false;
 
         setError(null);
         try {
@@ -167,8 +165,8 @@ export function useAdmin() {
 
             setTeams(prev => prev.filter(t => t.id !== teamId));
             return true;
-        } catch (e: any) {
-            setError(e.message);
+        } catch (e: unknown) {
+            setError(e instanceof Error ? e.message : "Failed to delete team");
             return false;
         }
     };
@@ -182,12 +180,13 @@ export function useAdmin() {
                 setAutoRegistrationSchedule(data.auto_registration_schedule ?? null);
                 setAttendanceConfirmationOpen(data.attendance_confirmation_open ?? false);
             }
-        } catch (e) {
+        } catch {
             // Fail silently
         }
     }, []);
 
     const toggleRegistration = async (mode?: "auto") => {
+        if (!canToggleRegistration) return null;
         setError(null);
         try {
             const res = await fetch("/api/registration/toggle-registration", {
@@ -206,13 +205,14 @@ export function useAdmin() {
                 setAutoRegistrationSchedule(data.auto_registration_schedule);
             }
             return data;
-        } catch (e: any) {
-            setError(e.message);
+        } catch (e: unknown) {
+            setError(e instanceof Error ? e.message : "Failed to toggle registration");
             return null;
         }
     };
 
     const toggleAttendanceConfirmation = async () => {
+        if (!canToggleAttendance) return null;
         setError(null);
         try {
             const res = await fetch("/api/registration/toggle-attendance-confirmation", {
@@ -222,21 +222,26 @@ export function useAdmin() {
             const data = await res.json();
             setAttendanceConfirmationOpen(data.attendance_confirmation_open);
             return data;
-        } catch (e: any) {
-            setError(e.message);
+        } catch (e: unknown) {
+            setError(e instanceof Error ? e.message : "Failed to toggle attendance confirmation");
             return null;
         }
     };
 
     return {
         isAdmin,
+        adminRole,
+        adminEmail,
+        canDeleteTeam,
+        canToggleRegistration,
+        canToggleAttendance,
         isLoading,
         error,
         teams,
         registrationOpen,
         autoRegistrationSchedule,
         attendanceConfirmationOpen,
-        login,
+        logout,
         checkAdminStatus,
         fetchTeams,
         updateTeamStatus,

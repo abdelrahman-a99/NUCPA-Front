@@ -8,12 +8,19 @@ function getBackendBaseUrl() {
 
 type UseGoogleLoginProps = {
   onSuccess?: () => void;
+  scope?: "user" | "admin";
 };
 
 // Keep auth listeners active for up to 10 minutes even if COOP marks popup.closed === true
 const AUTH_LISTENER_TIMEOUT_MS = 10 * 60 * 1000;
 
-export function useGoogleLogin({ onSuccess }: UseGoogleLoginProps = {}) {
+export function useGoogleLogin({ onSuccess, scope = "user" }: UseGoogleLoginProps = {}) {
+  const isAdminScope = scope === "admin";
+  const storageKey = isAdminScope ? "nucpa_admin_auth_signal" : "nucpa_auth_signal";
+  const channelName = isAdminScope ? "nucpa_admin_auth_channel" : "nucpa_auth_channel";
+  const successEventType = isAdminScope ? "NUCPA_ADMIN_AUTH_SUCCESS" : "NUCPA_AUTH_SUCCESS";
+  const errorEventType = isAdminScope ? "NUCPA_ADMIN_AUTH_ERROR" : "NUCPA_AUTH_ERROR";
+
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const authPopupRef = useRef<Window | null>(null);
@@ -71,22 +78,22 @@ export function useGoogleLogin({ onSuccess }: UseGoogleLoginProps = {}) {
 
   const handleSuccess = useCallback(() => {
     if (!isActiveRef.current) return;
-    localStorage.removeItem("nucpa_auth_signal");
+    localStorage.removeItem(storageKey);
     cleanup();
     setIsLoading(false);
     if (onSuccessRef.current) onSuccessRef.current();
-  }, [cleanup]);
+  }, [cleanup, storageKey]);
 
   const handleError = useCallback(
     (msg: string) => {
       if (!isActiveRef.current) return;
       console.error("[useGoogleLogin] Login error:", msg);
-      localStorage.removeItem("nucpa_auth_signal");
+      localStorage.removeItem(storageKey);
       cleanup();
       setIsLoading(false);
       setError(msg);
     },
-    [cleanup]
+    [cleanup, storageKey]
   );
 
   const login = useCallback(() => {
@@ -94,11 +101,11 @@ export function useGoogleLogin({ onSuccess }: UseGoogleLoginProps = {}) {
     setError(null);
     setIsLoading(true);
     isActiveRef.current = true;
-    localStorage.removeItem("nucpa_auth_signal");
+    localStorage.removeItem(storageKey);
 
     const backendBase = getBackendBaseUrl();
-    // Pass current origin to backend so it knows where to redirect (handles port 3000 vs 3001)
-    const successUrl = `/registration/auth/google/success/?mode=popup&frontend=${encodeURIComponent(window.location.origin)}`;
+    const scopeParam = isAdminScope ? "&scope=admin" : "";
+    const successUrl = `/registration/auth/google/success/?mode=popup${scopeParam}&frontend=${encodeURIComponent(window.location.origin)}`;
     const encodedSuccessUrl = encodeURIComponent(successUrl);
     const url = `${backendBase}/accounts/google/login/?next=${encodedSuccessUrl}`;
 
@@ -109,7 +116,7 @@ export function useGoogleLogin({ onSuccess }: UseGoogleLoginProps = {}) {
 
     authPopupRef.current = window.open(
       url,
-      "nucpa_google_login",
+      isAdminScope ? "nucpa_admin_google_login" : "nucpa_google_login",
       `popup=yes,width=${w},height=${h},left=${left},top=${top}`
     );
 
@@ -121,15 +128,15 @@ export function useGoogleLogin({ onSuccess }: UseGoogleLoginProps = {}) {
     }
 
     const onMessage = (event: MessageEvent) => {
-      if (event.data?.type === "NUCPA_AUTH_SUCCESS") {
+      if (event.data?.type === successEventType) {
         handleSuccess();
-      } else if (event.data?.type === "NUCPA_AUTH_ERROR") {
-        handleError(event.data.error || "Authentication failed.");
+      } else if (event.data?.type === errorEventType) {
+        handleError(event.data.error || event.data.message || "Authentication failed.");
       }
     };
 
     const onStorage = (event: StorageEvent) => {
-      if (event.key === "nucpa_auth_signal" && event.newValue) {
+      if (event.key === storageKey && event.newValue) {
         try {
           const signal = JSON.parse(event.newValue);
           if (signal.type === "success") {
@@ -149,10 +156,12 @@ export function useGoogleLogin({ onSuccess }: UseGoogleLoginProps = {}) {
     window.addEventListener("storage", onStorage);
 
     try {
-      channelRef.current = new BroadcastChannel("nucpa_auth_channel");
+      channelRef.current = new BroadcastChannel(channelName);
       channelRef.current.onmessage = (event) => {
-        if (event.data?.type === "NUCPA_AUTH_SUCCESS") {
+        if (event.data?.type === successEventType) {
           handleSuccess();
+        } else if (event.data?.type === errorEventType) {
+          handleError(event.data.message || event.data.error || "Authentication failed.");
         }
       };
     } catch {
@@ -166,7 +175,7 @@ export function useGoogleLogin({ onSuccess }: UseGoogleLoginProps = {}) {
     }, AUTH_LISTENER_TIMEOUT_MS);
 
     pollTimerRef.current = setInterval(() => {
-      const signalRaw = localStorage.getItem("nucpa_auth_signal");
+      const signalRaw = localStorage.getItem(storageKey);
       if (signalRaw) {
         try {
           const signal = JSON.parse(signalRaw);
@@ -182,16 +191,21 @@ export function useGoogleLogin({ onSuccess }: UseGoogleLoginProps = {}) {
         }
       }
 
-      // IMPORTANT: Do NOT call cleanup() when authPopupRef.current.closed is true!
-      // Google's Cross-Origin-Opener-Policy (COOP) severs the popup reference as soon as
-      // the popup navigates to accounts.google.com, making `.closed` return true while the
-      // user is still completing Google sign-in. Only reset the button label so the UI stays
-      // clickable while listeners remain active to catch the callback signal.
+      // Do NOT call cleanup() when authPopupRef.current.closed is true (Google COOP severs popup ref)
       if (authPopupRef.current && authPopupRef.current.closed) {
         setIsLoading(false);
       }
     }, 300);
-  }, [cleanup, handleError, handleSuccess]);
+  }, [
+    channelName,
+    cleanup,
+    errorEventType,
+    handleError,
+    handleSuccess,
+    isAdminScope,
+    storageKey,
+    successEventType,
+  ]);
 
   return { login, isLoading, error };
 }

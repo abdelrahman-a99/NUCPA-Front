@@ -56,6 +56,7 @@ async function forward(req: Request, method: string, id: string) {
     const headers = new Headers();
     if (accessToken) headers.set("Authorization", `Bearer ${accessToken}`);
     if (contentType) headers.set("Content-Type", contentType);
+    if (useAdmin) headers.set("X-Admin-Access", "true");
 
     const options: RequestInit = { method, headers };
     if (reqBody) options.body = reqBody;

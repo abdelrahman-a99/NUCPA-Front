@@ -41,7 +41,27 @@ const formatDate = (dateStr: string) => {
 };
 
 export default function AdminDashboardPage() {
-    const { isAdmin, isLoading, teams, fetchTeams, updateTeamStatus, deleteTeam, checkAdminStatus, registrationOpen, autoRegistrationSchedule, attendanceConfirmationOpen, fetchRegistrationStatus, toggleRegistration, toggleAttendanceConfirmation } = useAdmin();
+    const {
+        isAdmin,
+        adminRole,
+        adminEmail,
+        canDeleteTeam,
+        canToggleRegistration,
+        canToggleAttendance,
+        isLoading,
+        teams,
+        fetchTeams,
+        updateTeamStatus,
+        deleteTeam,
+        checkAdminStatus,
+        logout,
+        registrationOpen,
+        autoRegistrationSchedule,
+        attendanceConfirmationOpen,
+        fetchRegistrationStatus,
+        toggleRegistration,
+        toggleAttendanceConfirmation,
+    } = useAdmin();
     const [search, setSearch] = useState("");
     const [isExporting, setIsExporting] = useState(false);
 
@@ -488,104 +508,129 @@ export default function AdminDashboardPage() {
                 <div className="mx-auto w-full max-w-[1600px]">
                     <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
                         <div>
-                            <h1 className="font-pixel text-3xl sm:text-5xl text-ink2 mb-2">ADMIN CONSOLE</h1>
-                            <p className="text-muted text-sm font-bold uppercase tracking-widest flex items-center gap-2">
+                            <div className="flex flex-wrap items-center gap-3 mb-2">
+                                <h1 className="font-pixel text-3xl sm:text-5xl text-ink2">ADMIN CONSOLE</h1>
+                                {adminRole && (
+                                    <span
+                                        className={cn(
+                                            "px-3 py-1 rounded-full font-pixel text-[10px] sm:text-xs border uppercase tracking-wider",
+                                            adminRole === "ADMIN"
+                                                ? "bg-teal/10 text-teal border-teal/30"
+                                                : "bg-amber-50 text-amber-800 border-amber-300"
+                                        )}
+                                    >
+                                        {adminRole === "ADMIN" ? "FULL ADMIN" : "MODERATOR"}
+                                    </span>
+                                )}
+                            </div>
+                            <p className="text-muted text-sm font-bold uppercase tracking-widest flex flex-wrap items-center gap-2">
                                 <span className="w-2 h-2 rounded-full bg-teal-bright animate-ping"></span>
                                 Real-time Registration Data
+                                {adminEmail && (
+                                    <span className="normal-case tracking-normal text-xs text-ink2/70 font-semibold">
+                                        ({adminEmail})
+                                    </span>
+                                )}
                             </p>
                         </div>
 
-                        <div className="flex gap-4 flex-wrap">
-                            {/* Registration Toggle Button */}
-                            <button
-                                onClick={async () => {
-                                    const action = registrationOpen ? "CLOSE" : "OPEN";
-                                    const autoWarning = autoRegistrationSchedule
-                                        ? " This will switch registration from AUTO schedule to MANUAL override."
-                                        : "";
-                                    if (confirm(`Are you sure you want to manually ${action} registration?${autoWarning}`)) {
-                                        await toggleRegistration();
-                                    }
-                                }}
-                                className={`hidden md:flex items-center gap-2 px-4 py-2 rounded-lg font-pixel text-xs transition-all duration-200 border-2 ${registrationOpen === null
-                                    ? "border-gray-300 text-gray-400 bg-gray-50"
-                                    : registrationOpen
-                                        ? "border-green-400 text-green-700 bg-green-50 hover:bg-green-100 hover:border-green-500"
-                                        : "border-red-400 text-red-700 bg-red-50 hover:bg-red-100 hover:border-red-500"
-                                    }`}
-                                disabled={registrationOpen === null}
-                                title={
-                                    autoRegistrationSchedule === true
-                                        ? "Controlled automatically by timeline schedule (click to manually override)"
-                                        : autoRegistrationSchedule === false
-                                            ? "Manual override active (click to toggle)"
-                                            : undefined
-                                }
-                            >
-                                <span className="relative flex h-2.5 w-2.5">
-                                    {registrationOpen ? (
-                                        <>
-                                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
-                                            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500" />
-                                        </>
-                                    ) : (
-                                        <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500" />
-                                    )}
-                                </span>
-                                {registrationOpen === null
-                                    ? "LOADING..."
-                                    : `${registrationOpen ? "REG OPEN" : "REG CLOSED"}${
-                                        autoRegistrationSchedule === true
-                                            ? " (AUTO)"
-                                            : autoRegistrationSchedule === false
-                                                ? " (MANUAL)"
-                                                : ""
-                                    }`}
-                            </button>
-
-                            {/* Restore Automatic Registration Schedule Button (only shown during manual override) */}
-                            {autoRegistrationSchedule === false && (
-                                <button
-                                    onClick={async () => {
-                                        if (confirm("Restore automatic registration schedule (Dec 15, 2026 – Feb 2, 2027)?")) {
-                                            await toggleRegistration("auto");
+                        <div className="flex gap-4 flex-wrap items-center">
+                            {/* Registration Toggle Button (Full Admin Only) */}
+                            {canToggleRegistration && (
+                                <>
+                                    <button
+                                        onClick={async () => {
+                                            const action = registrationOpen ? "CLOSE" : "OPEN";
+                                            const autoWarning = autoRegistrationSchedule
+                                                ? " This will switch registration from AUTO schedule to MANUAL override."
+                                                : "";
+                                            if (confirm(`Are you sure you want to manually ${action} registration?${autoWarning}`)) {
+                                                await toggleRegistration();
+                                            }
+                                        }}
+                                        className={`hidden md:flex items-center gap-2 px-4 py-2 rounded-lg font-pixel text-xs transition-all duration-200 border-2 ${registrationOpen === null
+                                            ? "border-gray-300 text-gray-400 bg-gray-50"
+                                            : registrationOpen
+                                                ? "border-green-400 text-green-700 bg-green-50 hover:bg-green-100 hover:border-green-500"
+                                                : "border-red-400 text-red-700 bg-red-50 hover:bg-red-100 hover:border-red-500"
+                                            }`}
+                                        disabled={registrationOpen === null}
+                                        title={
+                                            autoRegistrationSchedule === true
+                                                ? "Controlled automatically by timeline schedule (click to manually override)"
+                                                : autoRegistrationSchedule === false
+                                                    ? "Manual override active (click to toggle)"
+                                                    : undefined
                                         }
-                                    }}
-                                    className="hidden md:flex items-center gap-2 px-4 py-2 rounded-lg font-pixel text-xs transition-all duration-200 border-2 border-amber-400 text-amber-800 bg-amber-50 hover:bg-amber-100 hover:border-amber-500"
-                                    title="Re-enable automatic registration open/close schedule"
-                                >
-                                    ↺ RESTORE AUTO
-                                </button>
+                                    >
+                                        <span className="relative flex h-2.5 w-2.5">
+                                            {registrationOpen ? (
+                                                <>
+                                                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
+                                                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500" />
+                                                </>
+                                            ) : (
+                                                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500" />
+                                            )}
+                                        </span>
+                                        {registrationOpen === null
+                                            ? "LOADING..."
+                                            : `${registrationOpen ? "REG OPEN" : "REG CLOSED"}${
+                                                autoRegistrationSchedule === true
+                                                    ? " (AUTO)"
+                                                    : autoRegistrationSchedule === false
+                                                        ? " (MANUAL)"
+                                                        : ""
+                                            }`}
+                                    </button>
+
+                                    {/* Restore Automatic Registration Schedule Button (only shown during manual override) */}
+                                    {autoRegistrationSchedule === false && (
+                                        <button
+                                            onClick={async () => {
+                                                if (confirm("Restore automatic registration schedule (Dec 15, 2026 – Feb 2, 2027)?")) {
+                                                    await toggleRegistration("auto");
+                                                }
+                                            }}
+                                            className="hidden md:flex items-center gap-2 px-4 py-2 rounded-lg font-pixel text-xs transition-all duration-200 border-2 border-amber-400 text-amber-800 bg-amber-50 hover:bg-amber-100 hover:border-amber-500"
+                                            title="Re-enable automatic registration open/close schedule"
+                                        >
+                                            ↺ RESTORE AUTO
+                                        </button>
+                                    )}
+                                </>
                             )}
 
-                            {/* Attendance Confirmation Toggle Button */}
-                            <button
-                                onClick={async () => {
-                                    const action = attendanceConfirmationOpen ? "CLOSE" : "OPEN";
-                                    if (confirm(`Are you sure you want to ${action} attendance confirmation?`)) {
-                                        await toggleAttendanceConfirmation();
-                                    }
-                                }}
-                                className={`hidden md:flex items-center gap-2 px-4 py-2 rounded-lg font-pixel text-xs transition-all duration-200 border-2 ${attendanceConfirmationOpen === null
-                                    ? "border-gray-300 text-gray-400 bg-gray-50"
-                                    : attendanceConfirmationOpen
-                                        ? "border-green-400 text-green-700 bg-green-50 hover:bg-green-100 hover:border-green-500"
-                                        : "border-red-400 text-red-700 bg-red-50 hover:bg-red-100 hover:border-red-500"
-                                    }`}
-                                disabled={attendanceConfirmationOpen === null}
-                            >
-                                <span className="relative flex h-2.5 w-2.5">
-                                    {attendanceConfirmationOpen ? (
-                                        <>
-                                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
-                                            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500" />
-                                        </>
-                                    ) : (
-                                        <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500" />
-                                    )}
-                                </span>
-                                {attendanceConfirmationOpen === null ? "LOADING..." : attendanceConfirmationOpen ? "ATTEND OPEN" : "ATTEND CLOSED"}
-                            </button>
+                            {/* Attendance Confirmation Toggle Button (Full Admin Only) */}
+                            {canToggleAttendance && (
+                                <button
+                                    onClick={async () => {
+                                        const action = attendanceConfirmationOpen ? "CLOSE" : "OPEN";
+                                        if (confirm(`Are you sure you want to ${action} attendance confirmation?`)) {
+                                            await toggleAttendanceConfirmation();
+                                        }
+                                    }}
+                                    className={`hidden md:flex items-center gap-2 px-4 py-2 rounded-lg font-pixel text-xs transition-all duration-200 border-2 ${attendanceConfirmationOpen === null
+                                        ? "border-gray-300 text-gray-400 bg-gray-50"
+                                        : attendanceConfirmationOpen
+                                            ? "border-green-400 text-green-700 bg-green-50 hover:bg-green-100 hover:border-green-500"
+                                            : "border-red-400 text-red-700 bg-red-50 hover:bg-red-100 hover:border-red-500"
+                                        }`}
+                                    disabled={attendanceConfirmationOpen === null}
+                                >
+                                    <span className="relative flex h-2.5 w-2.5">
+                                        {attendanceConfirmationOpen ? (
+                                            <>
+                                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
+                                                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500" />
+                                            </>
+                                        ) : (
+                                            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500" />
+                                        )}
+                                    </span>
+                                    {attendanceConfirmationOpen === null ? "LOADING..." : attendanceConfirmationOpen ? "ATTEND OPEN" : "ATTEND CLOSED"}
+                                </button>
+                            )}
                             <PixelButton
                                 onClick={() => setShowChartsModal(true)}
                                 variant="ghost"
@@ -596,6 +641,16 @@ export default function AdminDashboardPage() {
                             </PixelButton>
                             <PixelButton onClick={() => setShowExportModal(true)} variant="ghost" size="sm" className="hidden md:flex" disabled={isExporting}>
                                 ⬇ EXPORT CSV
+                            </PixelButton>
+                            <PixelButton
+                                onClick={async () => {
+                                    await logout();
+                                    router.replace("/nucpa-secret-admin/login");
+                                }}
+                                variant="outline-red"
+                                size="sm"
+                            >
+                                LOGOUT
                             </PixelButton>
                         </div>
                     </div>
@@ -1172,13 +1227,15 @@ export default function AdminDashboardPage() {
                                                             <Link href={`/nucpa-secret-admin/dashboard/${team.id}`}>
                                                                 <PixelButton variant="primary" size="xs">VIEW</PixelButton>
                                                             </Link>
-                                                            <PixelButton
-                                                                variant="outline-red"
-                                                                size="xs"
-                                                                onClick={() => deleteTeam(team.id)}
-                                                            >
-                                                                DEL
-                                                            </PixelButton>
+                                                            {canDeleteTeam && (
+                                                                <PixelButton
+                                                                    variant="outline-red"
+                                                                    size="xs"
+                                                                    onClick={() => deleteTeam(team.id)}
+                                                                >
+                                                                    DEL
+                                                                </PixelButton>
+                                                            )}
                                                         </div>
                                                     </td>
                                                 </tr>

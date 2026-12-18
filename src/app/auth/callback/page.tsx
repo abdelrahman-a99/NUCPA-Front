@@ -1,36 +1,50 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
 export default function AuthCallbackPage() {
   const router = useRouter();
+  const [statusMessage, setStatusMessage] = useState("Completing Login...");
+  const [isError, setIsError] = useState(false);
 
   useEffect(() => {
     async function handleCallback() {
       const timestamp = Date.now();
+      const search = window.location.search;
+      const urlParams = new URLSearchParams(search);
+      const isAdminScope = urlParams.get("scope") === "admin";
+      const storageKey = isAdminScope ? "nucpa_admin_auth_signal" : "nucpa_auth_signal";
+      const channelName = isAdminScope ? "nucpa_admin_auth_channel" : "nucpa_auth_channel";
+      const successEventType = isAdminScope ? "NUCPA_ADMIN_AUTH_SUCCESS" : "NUCPA_AUTH_SUCCESS";
+      const errorEventType = isAdminScope ? "NUCPA_ADMIN_AUTH_ERROR" : "NUCPA_AUTH_ERROR";
+      const targetRoute = isAdminScope ? "/nucpa-secret-admin/dashboard" : "/registration";
+      const fallbackErrorRoute = isAdminScope ? "/nucpa-secret-admin/login" : "/";
+
       try {
-        console.log("[Callback] Processing started...");
+        const authError = urlParams.get("error");
+        if (authError === "unauthorized") {
+          const email = urlParams.get("email");
+          throw new Error(
+            email
+              ? `Access denied: ${email} is not authorized to access the Admin Dashboard.`
+              : "Access denied: This Gmail account is not authorized to access the Admin Dashboard."
+          );
+        }
 
         // Get tokens from URL hash or query params
         const hash = window.location.hash;
-        const search = window.location.search;
-        const urlParams = new URLSearchParams(search);
-
         let tokenB64 = "";
 
-        // Try hash first (standard NUCPA popup behavior)
         if (hash && hash.includes("token=")) {
           const match = hash.match(/token=([^&]+)/);
           if (match) tokenB64 = match[1];
         }
 
-        // Fallback to query params
         if (!tokenB64) {
           tokenB64 = urlParams.get("token") || "";
         }
 
-        // Special case: adapter might send access_token/refresh_token directly
         const directAccess = urlParams.get("access_token");
         const directRefresh = urlParams.get("refresh_token");
 
@@ -40,7 +54,6 @@ export default function AuthCallbackPage() {
         if (tokenB64) {
           let payloadStr;
           try {
-            // Use a more robust base64 decoding (standard + URL-safe + '+' decoded as space)
             const rawBase64 = tokenB64.replace(/ /g, "+").replace(/-/g, "+").replace(/_/g, "/");
             const pad = rawBase64.length % 4;
             const base64 = pad ? rawBase64 + "=".repeat(4 - pad) : rawBase64;
@@ -66,8 +79,8 @@ export default function AuthCallbackPage() {
           throw new Error("Missing access or refresh tokens in URL");
         }
 
-        console.log("[Callback] Storing tokens...");
-        const storeRes = await fetch("/api/auth/store", {
+        const storeEndpoint = isAdminScope ? "/api/auth/store-admin" : "/api/auth/store";
+        const storeRes = await fetch(storeEndpoint, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ access, refresh }),
@@ -77,77 +90,95 @@ export default function AuthCallbackPage() {
           throw new Error("Token storage failed with status " + storeRes.status);
         }
 
-        console.log("[Callback] Storage success. Signaling main window...");
-
-        // 1. SIGNAL SUCCESS
-        localStorage.setItem("nucpa_auth_signal", JSON.stringify({
-          type: "success",
-          timestamp,
-        }));
+        // 1. localStorage signal
+        localStorage.setItem(
+          storageKey,
+          JSON.stringify({
+            type: "success",
+            timestamp,
+          })
+        );
 
         // 2. BroadcastChannel
         try {
-          const channel = new BroadcastChannel("nucpa_auth_channel");
-          channel.postMessage({ type: "NUCPA_AUTH_SUCCESS", timestamp });
+          const channel = new BroadcastChannel(channelName);
+          channel.postMessage({ type: successEventType, timestamp });
           channel.close();
-        } catch (e) {
-          console.warn("[Callback] BroadcastChannel failed:", e);
+        } catch {
+          // ignore unsupported BroadcastChannel
         }
 
         // 3. postMessage
         if (window.opener && !window.opener.closed) {
-          window.opener.postMessage({ type: "NUCPA_AUTH_SUCCESS", timestamp }, "*");
+          window.opener.postMessage({ type: successEventType, timestamp }, "*");
         }
 
-        // 4. DIRECT REDIRECT
+        // 4. Close popup or redirect
         const isPopup = urlParams.get("mode") === "popup";
 
         if (isPopup || (window.opener && !window.opener.closed)) {
           try {
             if (window.opener && !window.opener.closed) {
-              console.log("[Callback] Requesting opener redirect (postMessage sent)...");
-
-              // Fallback redirect after 500ms if postMessage didn't trigger a navigation in the opener
               setTimeout(() => {
                 try {
                   if (window.opener && !window.opener.closed) {
-                    console.log("[Callback] Fallback: Forcing opener redirect...");
-                    window.opener.location.href = window.location.origin + "/registration";
+                    window.opener.location.href = window.location.origin + targetRoute;
                   }
-                } catch (e) {
-                  // Ignore cross-origin or closed window errors here
+                } catch {
+                  // Ignore cross-origin or closed window errors
                 }
               }, 500);
             }
-          } catch (e) {
-            console.warn("[Callback] Opener access error:", e);
+          } catch {
+            // ignore
           }
 
-          console.log("[Callback] Closing popup in 1 second...");
           setTimeout(() => window.close(), 1000);
-          // Fallback: if browser blocks window.close() (e.g. mobile / COOP tab), redirect directly
           setTimeout(() => {
             if (!window.closed) {
-              router.replace("/registration");
+              router.replace(targetRoute);
             }
           }, 1800);
         } else {
-          router.push("/registration");
+          router.push(targetRoute);
+        }
+      } catch (e: unknown) {
+        const message = e instanceof Error ? e.message : "Authentication failed.";
+        console.error("[Callback] Error:", message);
+        setIsError(true);
+        setStatusMessage(message);
+
+        localStorage.setItem(
+          storageKey,
+          JSON.stringify({
+            type: "error",
+            message,
+            timestamp,
+          })
+        );
+
+        try {
+          const channel = new BroadcastChannel(channelName);
+          channel.postMessage({ type: errorEventType, message, timestamp });
+          channel.close();
+        } catch {
+          // ignore
         }
 
-      } catch (e: any) {
-        console.error("[Callback] Error:", e.message);
-        // SIGNAL ERROR TO MAIN WINDOW
-        localStorage.setItem("nucpa_auth_signal", JSON.stringify({
-          type: "error",
-          message: e.message,
-          timestamp,
-        }));
-
         if (window.opener && !window.opener.closed) {
-          setTimeout(() => window.close(), 2000);
+          window.opener.postMessage({ type: errorEventType, message, timestamp }, "*");
+        }
+
+        const isPopup = urlParams.get("mode") === "popup";
+        if (isPopup || (window.opener && !window.opener.closed)) {
+          setTimeout(() => window.close(), 2200);
+          setTimeout(() => {
+            if (!window.closed) {
+              router.replace(fallbackErrorRoute);
+            }
+          }, 3000);
         } else {
-          router.push("/");
+          router.push(fallbackErrorRoute);
         }
       }
     }
@@ -156,17 +187,24 @@ export default function AuthCallbackPage() {
   }, [router]);
 
   return (
-    <div style={{
-      display: "flex",
-      flexDirection: "column",
-      alignItems: "center",
-      justifyContent: "center",
-      height: "100vh",
-      fontFamily: "sans-serif",
-      textAlign: "center"
-    }}>
-      <p style={{ fontSize: "1.2rem", fontWeight: "bold" }}>Completing Login...</p>
-      <p style={{ color: "#666" }}>Please wait, this window will close automatically.</p>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        height: "100vh",
+        fontFamily: "sans-serif",
+        textAlign: "center",
+        padding: "24px",
+      }}
+    >
+      <p style={{ fontSize: "1.2rem", fontWeight: "bold", color: isError ? "#dc2626" : "#111827" }}>
+        {statusMessage}
+      </p>
+      <p style={{ color: "#666", marginTop: "8px" }}>
+        {isError ? "Closing window..." : "Please wait, this window will close automatically."}
+      </p>
     </div>
   );
 }
