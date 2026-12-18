@@ -11,21 +11,29 @@ import {
   TEAM_PROFILES,
   getMemberInitials,
   type PersonProfile,
+  type TeamRoleEntry,
   type TeamYear,
   type TeamYearFilter,
 } from "@/data/team";
 
 type SwitchCategoryId = "leaders" | "technical" | "operations" | "media-pr";
 
-interface SwitchMemberSlide {
+interface SwitchMemberItem {
   key: string;
   profile: PersonProfile;
-  /** Top red label inside the Switch screen (e.g. "OUR FOUNDER" or role) */
-  headline: string;
-  /** Secondary subtitle/committee line */
-  subcommitteeTitle: string;
-  subcommitteeId: string;
+  roleLabel: string;
   years: readonly TeamYear[];
+  isFounder: boolean;
+  solo: boolean;
+}
+
+interface SwitchSlide {
+  key: string;
+  isFounderSlide: boolean;
+  headerTitle: string;
+  headerIcon: string;
+  subcommitteeId: string;
+  members: SwitchMemberItem[];
 }
 
 interface SwitchCategoryConfig {
@@ -95,14 +103,12 @@ const YEAR_OPTIONS: readonly { value: TeamYearFilter; label: string }[] = [
   { value: "2025", label: "2025" },
 ];
 
-/** Split a member's full name into Left (first) and Right (last) vertical letter stacks. */
+/** Split founder's name into Left (first) and Right (last) vertical letter stacks. */
 function splitVerticalName(fullName: string): { left: string; right: string } {
   const parts = fullName.trim().split(/\s+/).filter(Boolean);
   if (parts.length === 0) return { left: "NUCPA", right: "TEAM" };
   if (parts.length === 1) {
     const single = parts[0].replace(/[^a-zA-Z]/g, "").toUpperCase();
-    // Split single-word names (e.g. "AbdelRahman" -> "ABDEL" | "RAHMAN")
-    if (single === "ABDELRAHMAN") return { left: "ABDEL", right: "RAHMAN" };
     const mid = Math.ceil(single.length / 2);
     return { left: single.slice(0, mid), right: single.slice(mid) || "NUCPA" };
   }
@@ -126,10 +132,7 @@ function getVerticalLetterSizeClass(charCount: number): string {
   if (charCount <= 7) {
     return "text-[clamp(1.15rem,3.1vw,2.75rem)] leading-[0.98]";
   }
-  if (charCount <= 9) {
-    return "text-[clamp(0.9rem,2.35vw,2.1rem)] leading-[0.98]";
-  }
-  return "text-[clamp(0.75rem,1.9vw,1.68rem)] leading-[0.98]";
+  return "text-[clamp(0.9rem,2.35vw,2.1rem)] leading-[0.98]";
 }
 
 function LinkedInIcon({ className }: { className?: string }) {
@@ -146,51 +149,104 @@ function LinkedInIcon({ className }: { className?: string }) {
   );
 }
 
+/** Group entries into solo slides (founder/solo) and 2-per-slide pairs within a team. */
+function chunkTeamMembersIntoSlides(
+  entries: readonly TeamRoleEntry[],
+  subcommitteeId: string,
+  headerTitle: string,
+  headerIcon: string,
+  yearFilter: TeamYearFilter
+): SwitchSlide[] {
+  const matchesYear = (years: readonly TeamYear[]) =>
+    yearFilter === "all" || years.includes(yearFilter);
+
+  const items: SwitchMemberItem[] = [];
+  for (const entry of entries) {
+    if (!matchesYear(entry.years)) continue;
+    const profile = TEAM_PROFILES[entry.personId];
+    if (!profile) continue;
+    const rawRole =
+      yearFilter !== "all" && entry.roleByYear?.[yearFilter]
+        ? entry.roleByYear[yearFilter]!
+        : entry.role;
+    items.push({
+      key: `${subcommitteeId}-${entry.personId}-${entry.years.join("-")}`,
+      profile,
+      roleLabel: rawRole.replace(/·/g, "/").toUpperCase(),
+      years: entry.years,
+      isFounder: Boolean(entry.isFounder),
+      solo: Boolean(entry.solo || entry.isFounder),
+    });
+  }
+
+  const slides: SwitchSlide[] = [];
+  let buffer: SwitchMemberItem[] = [];
+
+  const flushBuffer = () => {
+    for (let i = 0; i < buffer.length; i += 2) {
+      const group = buffer.slice(i, i + 2);
+      slides.push({
+        key: `${subcommitteeId}-slide-${group.map((m) => m.profile.id).join("__")}-${i}`,
+        isFounderSlide: false,
+        headerTitle: headerTitle.toUpperCase(),
+        headerIcon,
+        subcommitteeId,
+        members: group,
+      });
+    }
+    buffer = [];
+  };
+
+  for (const item of items) {
+    if (item.solo) {
+      flushBuffer();
+      slides.push({
+        key: `${subcommitteeId}-solo-${item.profile.id}`,
+        isFounderSlide: item.isFounder,
+        headerTitle: item.isFounder ? "OUR FOUNDER" : headerTitle.toUpperCase(),
+        headerIcon,
+        subcommitteeId,
+        members: [item],
+      });
+    } else {
+      buffer.push(item);
+    }
+  }
+  flushBuffer();
+
+  return slides;
+}
+
 function buildCategorySlides(
   categoryId: SwitchCategoryId,
   yearFilter: TeamYearFilter,
   subcommitteeId: string
-): SwitchMemberSlide[] {
-  const matchesYear = (years: readonly TeamYear[]) =>
-    yearFilter === "all" || years.includes(yearFilter);
+): SwitchSlide[] {
+  const category = CATEGORIES.find((c) => c.id === categoryId) ?? CATEGORIES[0];
 
   if (categoryId === "leaders") {
-    const slides: SwitchMemberSlide[] = [];
-    if (
-      (subcommitteeId === "all" || subcommitteeId === "founder") &&
-      matchesYear(FOUNDER.years)
-    ) {
-      const profile = TEAM_PROFILES[FOUNDER.personId];
-      if (profile) {
-        slides.push({
-          key: `founder-${profile.id}`,
-          profile,
-          headline: "OUR FOUNDER",
-          subcommitteeTitle: "FOUNDER OF NUCPA",
-          subcommitteeId: "founder",
-          years: FOUNDER.years,
-        });
-      }
+    const slides: SwitchSlide[] = [];
+    if (subcommitteeId === "all" || subcommitteeId === "founder") {
+      slides.push(
+        ...chunkTeamMembersIntoSlides(
+          [FOUNDER],
+          "founder",
+          "OUR FOUNDER",
+          category.icon,
+          yearFilter
+        )
+      );
     }
-
     if (subcommitteeId === "all" || subcommitteeId === "community-leaders") {
-      for (const entry of COMMUNITY_LEADERS) {
-        if (!matchesYear(entry.years)) continue;
-        const profile = TEAM_PROFILES[entry.personId];
-        if (!profile) continue;
-        const role =
-          yearFilter !== "all" && entry.roleByYear?.[yearFilter]
-            ? entry.roleByYear[yearFilter]!
-            : entry.role;
-        slides.push({
-          key: `leader-${entry.personId}-${entry.years.join("-")}`,
-          profile,
-          headline: role.replace(/\s*\([^)]*\)/g, "").toUpperCase(),
-          subcommitteeTitle: `COMMUNITY LEADERS - ${entry.years.join(" / ")}`,
-          subcommitteeId: "community-leaders",
-          years: entry.years,
-        });
-      }
+      slides.push(
+        ...chunkTeamMembersIntoSlides(
+          COMMUNITY_LEADERS,
+          "community-leaders",
+          "COMMUNITY LEADERS",
+          category.icon,
+          yearFilter
+        )
+      );
     }
     return slides;
   }
@@ -198,26 +254,18 @@ function buildCategorySlides(
   const division = TEAM_DIVISIONS.find((d) => d.id === categoryId);
   if (!division) return [];
 
-  const slides: SwitchMemberSlide[] = [];
+  const slides: SwitchSlide[] = [];
   for (const sub of division.subcommittees) {
     if (subcommitteeId !== "all" && sub.id !== subcommitteeId) continue;
-    for (const entry of sub.members) {
-      if (!matchesYear(entry.years)) continue;
-      const profile = TEAM_PROFILES[entry.personId];
-      if (!profile) continue;
-      const role =
-        yearFilter !== "all" && entry.roleByYear?.[yearFilter]
-          ? entry.roleByYear[yearFilter]!
-          : entry.role;
-      slides.push({
-        key: `${sub.id}-${entry.personId}-${entry.years.join("-")}`,
-        profile,
-        headline: role.replace(/·/g, "/").toUpperCase(),
-        subcommitteeTitle: sub.title.toUpperCase(),
-        subcommitteeId: sub.id,
-        years: entry.years,
-      });
-    }
+    slides.push(
+      ...chunkTeamMembersIntoSlides(
+        sub.members,
+        sub.id,
+        sub.title,
+        category.icon,
+        yearFilter
+      )
+    );
   }
   return slides;
 }
@@ -226,7 +274,7 @@ export default function TeamSwitch() {
   const [categoryId, setCategoryId] = useState<SwitchCategoryId>("leaders");
   const [subcommitteeId, setSubcommitteeId] = useState<string>("all");
   const [yearFilter, setYearFilter] = useState<TeamYearFilter>("all");
-  const [memberIndex, setMemberIndex] = useState<number>(0);
+  const [slideIndex, setSlideIndex] = useState<number>(0);
 
   // One-shot retro Nintendo Switch boot splash when scrolled into view
   const sectionRef = useRef<HTMLDivElement | null>(null);
@@ -277,33 +325,42 @@ export default function TeamSwitch() {
     [categoryId, yearFilter, subcommitteeId]
   );
 
-  const safeIndex = slides.length > 0 ? memberIndex % slides.length : 0;
+  const safeIndex = slides.length > 0 ? slideIndex % slides.length : 0;
   const activeSlide = slides[safeIndex] ?? null;
+
+  // Map every member in the current view to their slide index (for quick-jump pills)
+  const memberSlideEntries = useMemo(
+    () =>
+      slides.flatMap((slide, sIdx) =>
+        slide.members.map((member) => ({ member, slideIdx: sIdx }))
+      ),
+    [slides]
+  );
 
   const handleCategoryChange = useCallback((nextCategory: SwitchCategoryId) => {
     setCategoryId(nextCategory);
     setSubcommitteeId("all");
-    setMemberIndex(0);
+    setSlideIndex(0);
   }, []);
 
   const handleSubcommitteeChange = useCallback((nextSub: string) => {
     setSubcommitteeId(nextSub);
-    setMemberIndex(0);
+    setSlideIndex(0);
   }, []);
 
   const handleYearChange = useCallback((nextYear: TeamYearFilter) => {
     setYearFilter(nextYear);
-    setMemberIndex(0);
+    setSlideIndex(0);
   }, []);
 
   const goPrev = useCallback(() => {
     if (slides.length <= 1) return;
-    setMemberIndex((prev) => (prev - 1 + slides.length) % slides.length);
+    setSlideIndex((prev) => (prev - 1 + slides.length) % slides.length);
   }, [slides.length]);
 
   const goNext = useCallback(() => {
     if (slides.length <= 1) return;
-    setMemberIndex((prev) => (prev + 1) % slides.length);
+    setSlideIndex((prev) => (prev + 1) % slides.length);
   }, [slides.length]);
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
@@ -316,9 +373,11 @@ export default function TeamSwitch() {
     }
   };
 
-  const { left: firstNameLetters, right: lastNameLetters } = useMemo(
-    () => splitVerticalName(activeSlide?.profile.name ?? "Doaa Mahdy"),
-    [activeSlide?.profile.name]
+  const founderMember =
+    activeSlide?.isFounderSlide ? activeSlide.members[0] : null;
+  const { left: founderFirst, right: founderLast } = useMemo(
+    () => splitVerticalName(founderMember?.profile.name ?? "Doaa Mahdy"),
+    [founderMember?.profile.name]
   );
 
   return (
@@ -339,110 +398,225 @@ export default function TeamSwitch() {
       <div className="hidden sm:block relative mx-auto w-full max-w-[1060px] select-none">
         {/* Aspect-locked 170:74 Switch container */}
         <div className="relative w-full aspect-[170/74]">
-          {/* Layer 1: Inner White Screen (exact 60% width x 81% height opening, with 0.5% bleed behind bezel to prevent subpixel gaps) */}
+          {/* Layer 1: Inner White Screen */}
           <div className="absolute left-[19.5%] right-[19.5%] top-[9%] bottom-[9%] z-10 bg-white overflow-hidden">
             {activeSlide ? (
-              <div className="relative w-full h-full flex flex-col justify-between px-[3.5%] py-[2.8%]">
-                {/* Main 3-Column Figma Layout: [FIRST NAME] [ROLE + PHOTO] [LAST NAME] */}
-                <div className="flex-1 min-h-0 flex items-center justify-between gap-2 md:gap-4">
-                  {/* Left Vertical Name Stack (#2CC4D1) */}
-                  <div
-                    aria-hidden="true"
-                    className={cn(
-                      "w-[15%] h-full flex flex-col items-center justify-center font-pixel uppercase text-[#2CC4D1] shrink-0 select-none",
-                      getVerticalLetterSizeClass(firstNameLetters.length)
-                    )}
-                  >
-                    {firstNameLetters.split("").map((ch, idx) => (
-                      <span key={`l-${idx}`} className="block text-center">
-                        {ch}
-                      </span>
-                    ))}
-                  </div>
-
-                  {/* Center Column: Red Role Header (#FA425A) + Framed Photo (#403E4B border) */}
-                  <div className="flex-1 min-w-0 h-full flex flex-col items-center justify-center gap-1 md:gap-1.5 py-0.5">
-                    <p
-                      title={activeSlide.headline}
-                      className="font-pixel uppercase text-[#FA425A] text-center leading-tight line-clamp-2 text-[clamp(0.7rem,1.45vw,1.35rem)] tracking-wide px-1"
+              activeSlide.isFounderSlide && founderMember ? (
+                /* ===== FOUNDER SOLO SLIDE (Figma D O A A | OUR FOUNDER + PHOTO | M A H D Y) ===== */
+                <div className="relative w-full h-full flex flex-col justify-between px-[3.5%] py-[2.8%]">
+                  <div className="flex-1 min-h-0 flex items-center justify-between gap-2 md:gap-4">
+                    {/* Left Vertical Name Stack (#2CC4D1) */}
+                    <div
+                      aria-hidden="true"
+                      className={cn(
+                        "w-[15%] h-full flex flex-col items-center justify-center font-pixel uppercase text-[#2CC4D1] shrink-0 select-none",
+                        getVerticalLetterSizeClass(founderFirst.length)
+                      )}
                     >
-                      {activeSlide.headline}
-                    </p>
+                      {founderFirst.split("").map((ch, idx) => (
+                        <span key={`l-${idx}`} className="block text-center">
+                          {ch}
+                        </span>
+                      ))}
+                    </div>
 
-                    {/* Framed Portrait matching Figma `border: 10px solid #403E4B` */}
-                    <div className="relative w-[min(100%,260px)] md:w-[min(100%,300px)] lg:w-[min(100%,325px)] flex-1 min-h-0 max-h-[82%] aspect-[38/35] border-[5px] md:border-[8px] lg:border-[10px] border-[#403E4B] bg-[#f3f4f6] overflow-hidden shadow-sm">
-                      {activeSlide.profile.image ? (
-                        <Image
-                          key={activeSlide.profile.image}
-                          src={activeSlide.profile.image}
-                          alt={activeSlide.profile.name}
-                          fill
-                          sizes="(max-width: 1024px) 320px, 380px"
-                          unoptimized
-                          className="object-cover object-top"
-                        />
-                      ) : (
-                        <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#2CC4D1]/15 via-white to-[#FA425A]/15">
-                          <span className="font-pixel text-3xl md:text-5xl text-[#403E4B]">
-                            {getMemberInitials(activeSlide.profile.name)}
-                          </span>
-                          <span className="mt-1 font-pixel text-[9px] md:text-[11px] text-muted uppercase tracking-wider">
-                            {activeSlide.profile.name}
-                          </span>
-                        </div>
-                      )}
+                    {/* Center Column: OUR FOUNDER (#FA425A) + Framed Photo (#403E4B) */}
+                    <div className="flex-1 min-w-0 h-full flex flex-col items-center justify-center gap-1 md:gap-1.5 py-0.5">
+                      <p className="font-pixel uppercase text-[#FA425A] text-center leading-tight text-[clamp(0.75rem,1.55vw,1.45rem)] tracking-wide px-1">
+                        OUR FOUNDER
+                      </p>
 
-                      {/* Subtle LinkedIn Badge inside bottom-right of portrait */}
-                      {activeSlide.profile.linkedin && (
-                        <a
-                          href={activeSlide.profile.linkedin}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`${activeSlide.profile.name} on LinkedIn`}
-                          title={`View ${activeSlide.profile.name} on LinkedIn`}
-                          className="absolute bottom-1.5 right-1.5 z-10 inline-flex items-center gap-1 px-2 py-1 rounded bg-[#403E4B]/90 hover:bg-[#0A66C2] text-white transition-colors shadow"
-                        >
-                          <LinkedInIcon className="w-3.5 h-3.5 md:w-4 md:h-4" />
-                          <span className="hidden md:inline font-pixel text-[9px] tracking-wider">
-                            IN
-                          </span>
-                        </a>
+                      <div className="relative w-[min(100%,255px)] md:w-[min(100%,295px)] lg:w-[min(100%,320px)] flex-1 min-h-0 max-h-[82%] aspect-[38/35] border-[5px] md:border-[8px] lg:border-[10px] border-[#403E4B] bg-[#f3f4f6] overflow-hidden shadow-sm">
+                        {founderMember.profile.image ? (
+                          <Image
+                            key={founderMember.profile.image}
+                            src={founderMember.profile.image}
+                            alt={founderMember.profile.name}
+                            fill
+                            sizes="(max-width: 1024px) 320px, 380px"
+                            unoptimized
+                            className="object-cover object-top"
+                          />
+                        ) : (
+                          <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#2CC4D1]/15 via-white to-[#FA425A]/15">
+                            <span className="font-pixel text-3xl md:text-5xl text-[#403E4B]">
+                              {getMemberInitials(founderMember.profile.name)}
+                            </span>
+                          </div>
+                        )}
+
+                        {founderMember.profile.linkedin && (
+                          <a
+                            href={founderMember.profile.linkedin}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`${founderMember.profile.name} on LinkedIn`}
+                            title={`View ${founderMember.profile.name} on LinkedIn`}
+                            className="absolute bottom-1.5 right-1.5 z-10 inline-flex items-center gap-1 px-2 py-1 rounded bg-[#403E4B]/90 hover:bg-[#0A66C2] text-white transition-colors shadow"
+                          >
+                            <LinkedInIcon className="w-3.5 h-3.5 md:w-4 md:h-4" />
+                            <span className="hidden md:inline font-pixel text-[9px] tracking-wider">
+                              IN
+                            </span>
+                          </a>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Right Vertical Name Stack (#46A4B0) */}
+                    <div
+                      aria-hidden="true"
+                      className={cn(
+                        "w-[15%] h-full flex flex-col items-center justify-center font-pixel uppercase text-[#46A4B0] shrink-0 select-none",
+                        getVerticalLetterSizeClass(founderLast.length)
                       )}
+                    >
+                      {founderLast.split("").map((ch, idx) => (
+                        <span key={`r-${idx}`} className="block text-center">
+                          {ch}
+                        </span>
+                      ))}
                     </div>
                   </div>
 
-                  {/* Right Vertical Name Stack (#46A4B0) */}
+                  {/* Screen Bottom Status Strip */}
+                  <div className="flex items-center justify-between gap-2 pt-1 text-[9px] md:text-[11px] font-pixel text-[#403E4B]/75 border-t border-[#403E4B]/10">
+                    <span className="truncate">FOUNDER OF NUCPA</span>
+                    <div className="flex items-center gap-2 shrink-0">
+                      <span className="px-1.5 py-0.5 rounded bg-[#2CC4D1]/15 text-[#46A4B0]">
+                        {founderMember.years.join(" / ")}
+                      </span>
+                      <span className="text-[#403E4B]">
+                        {String(safeIndex + 1).padStart(2, "0")} /{" "}
+                        {String(slides.length).padStart(2, "0")}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                /* ===== 2-ORGANIZER PAIR SLIDE (OR CENTERED SINGLE FOR ODD TRAILING MEMBER) ===== */
+                <div className="relative w-full h-full flex flex-col justify-between px-[4%] py-[3%]">
+                  {/* Top Header: [Pixel Icon] TEAM TITLE [Mirrored Pixel Icon] */}
+                  <div className="flex items-center justify-center gap-1.5 md:gap-2.5 shrink-0 pb-1.5">
+                    <span className="relative w-5 h-5 md:w-7 md:h-7 shrink-0">
+                      <Image
+                        src={activeSlide.headerIcon}
+                        alt=""
+                        fill
+                        sizes="28px"
+                        unoptimized
+                        className="object-contain pixelated"
+                      />
+                    </span>
+                    <p
+                      title={activeSlide.headerTitle}
+                      className="font-pixel uppercase text-[#FA425A] text-center leading-none whitespace-nowrap text-[clamp(0.6rem,1.4vw,1.25rem)] tracking-wide"
+                    >
+                      {activeSlide.headerTitle}
+                    </p>
+                    <span className="relative w-5 h-5 md:w-7 md:h-7 shrink-0 -scale-x-100">
+                      <Image
+                        src={activeSlide.headerIcon}
+                        alt=""
+                        fill
+                        sizes="28px"
+                        unoptimized
+                        className="object-contain pixelated"
+                      />
+                    </span>
+                  </div>
+
+                  {/* Center Cards: 2-Column Side-by-Side (or Centered Single for Odd Trailing Member) */}
                   <div
-                    aria-hidden="true"
                     className={cn(
-                      "w-[15%] h-full flex flex-col items-center justify-center font-pixel uppercase text-[#46A4B0] shrink-0 select-none",
-                      getVerticalLetterSizeClass(lastNameLetters.length)
+                      "flex-1 min-h-0 w-full flex items-center justify-center",
+                      activeSlide.members.length === 2
+                        ? "gap-3 md:gap-6 lg:gap-8"
+                        : ""
                     )}
                   >
-                    {lastNameLetters.split("").map((ch, idx) => (
-                      <span key={`r-${idx}`} className="block text-center">
-                        {ch}
-                      </span>
+                    {activeSlide.members.map((member) => (
+                      <div
+                        key={member.key}
+                        className={cn(
+                          "h-full flex flex-col items-center justify-center min-w-0",
+                          activeSlide.members.length === 2
+                            ? "w-[46%] max-w-[235px]"
+                            : "w-[56%] max-w-[245px]"
+                        )}
+                      >
+                        {/* Square Portrait Frame (#403E4B border) */}
+                        <div className="relative w-full flex-1 min-h-0 max-h-[74%] aspect-square border-[4px] md:border-[6px] lg:border-[7px] border-[#403E4B] bg-[#f3f4f6] overflow-hidden shadow-sm">
+                          {member.profile.image ? (
+                            <Image
+                              key={member.profile.image}
+                              src={member.profile.image}
+                              alt={member.profile.name}
+                              fill
+                              sizes="(max-width: 1024px) 220px, 260px"
+                              unoptimized
+                              className="object-cover object-top"
+                            />
+                          ) : (
+                            <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#2CC4D1]/15 via-white to-[#FA425A]/15">
+                              <span className="font-pixel text-2xl md:text-4xl text-[#403E4B]">
+                                {getMemberInitials(member.profile.name)}
+                              </span>
+                            </div>
+                          )}
+
+                          {member.profile.linkedin && (
+                            <a
+                              href={member.profile.linkedin}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`${member.profile.name} on LinkedIn`}
+                              title={`View ${member.profile.name} on LinkedIn`}
+                              className="absolute bottom-1 right-1 z-10 inline-flex items-center justify-center w-6 h-6 md:w-7 md:h-7 rounded bg-[#403E4B]/90 hover:bg-[#0A66C2] text-white transition-colors shadow"
+                            >
+                              <LinkedInIcon className="w-3.5 h-3.5 md:w-4 md:h-4" />
+                            </a>
+                          )}
+                        </div>
+
+                        {/* Member Name (#46A4B0 pixel) + Role (#403E4B uppercase) */}
+                        <p
+                          title={member.profile.name}
+                          className="mt-1.5 font-pixel uppercase text-[#46A4B0] text-center leading-tight truncate w-full text-[clamp(0.62rem,1.35vw,1.15rem)] tracking-wide"
+                        >
+                          {member.profile.name}
+                        </p>
+                        <p
+                          title={member.roleLabel}
+                          className="mt-0.5 text-[#403E4B] font-semibold uppercase text-center leading-tight line-clamp-1 w-full text-[clamp(0.48rem,0.85vw,0.75rem)] tracking-wider"
+                        >
+                          {member.roleLabel}
+                        </p>
+                      </div>
                     ))}
                   </div>
-                </div>
 
-                {/* Screen Bottom Status Strip: Committee + Years + Counter */}
-                <div className="flex items-center justify-between gap-2 pt-1 text-[9px] md:text-[11px] font-pixel text-[#403E4B]/75 border-t border-[#403E4B]/10">
-                  <span className="truncate">
-                    {activeSlide.subcommitteeTitle}
-                  </span>
-                  <div className="flex items-center gap-2 shrink-0">
-                    <span className="px-1.5 py-0.5 rounded bg-[#2CC4D1]/15 text-[#46A4B0]">
-                      {activeSlide.years.join(" / ")}
+                  {/* Screen Bottom Status Strip: Years + Slide Counter */}
+                  <div className="flex items-center justify-between gap-2 pt-1 text-[9px] md:text-[11px] font-pixel text-[#403E4B]/75 border-t border-[#403E4B]/10">
+                    <span className="truncate">
+                      {activeCategory.label}
                     </span>
-                    <span className="text-[#403E4B]">
-                      {String(safeIndex + 1).padStart(2, "0")} /{" "}
-                      {String(slides.length).padStart(2, "0")}
-                    </span>
+                    <div className="flex items-center gap-2 shrink-0">
+                      <span className="px-1.5 py-0.5 rounded bg-[#2CC4D1]/15 text-[#46A4B0]">
+                        {Array.from(
+                          new Set(activeSlide.members.flatMap((m) => m.years))
+                        )
+                          .sort()
+                          .join(" / ")}
+                      </span>
+                      <span className="text-[#403E4B]">
+                        {String(safeIndex + 1).padStart(2, "0")} /{" "}
+                        {String(slides.length).padStart(2, "0")}
+                      </span>
+                    </div>
                   </div>
                 </div>
-              </div>
+              )
             ) : (
               <div className="w-full h-full flex flex-col items-center justify-center text-center px-6">
                 <p className="font-pixel text-sm md:text-lg text-[#403E4B]">
@@ -491,8 +665,8 @@ export default function TeamSwitch() {
               <button
                 type="button"
                 onClick={goPrev}
-                aria-label="Previous team member"
-                title="Previous member (Left Joy-Con)"
+                aria-label="Previous team slide"
+                title="Previous slide (Left Joy-Con)"
                 className="group absolute left-[1%] top-[10%] w-[15%] h-[80%] z-30 rounded-l-[40px] cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-white/80 flex items-end justify-center pb-3"
               >
                 <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-[#403E4B]/80 text-white font-pixel text-[9px] md:text-[10px] opacity-80 group-hover:opacity-100 group-hover:scale-105 transition">
@@ -504,8 +678,8 @@ export default function TeamSwitch() {
               <button
                 type="button"
                 onClick={goNext}
-                aria-label="Next team member"
-                title="Next member (Right Joy-Con)"
+                aria-label="Next team slide"
+                title="Next slide (Right Joy-Con)"
                 className="group absolute right-[1%] top-[10%] w-[15%] h-[80%] z-30 rounded-r-[40px] cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-white/80 flex items-end justify-center pb-3"
               >
                 <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-[#403E4B]/80 text-white font-pixel text-[9px] md:text-[10px] opacity-80 group-hover:opacity-100 group-hover:scale-105 transition">
@@ -523,49 +697,132 @@ export default function TeamSwitch() {
         <div className="rounded-3xl border-[6px] border-[#403E4B] bg-white shadow-soft overflow-hidden border-l-[14px] border-l-[#2CC4D1] border-r-[14px] border-r-[#FA425A]">
           {activeSlide ? (
             <div className="p-4 flex flex-col items-center text-center">
-              <p className="font-pixel text-xs uppercase text-[#FA425A] tracking-wide mb-2">
-                {activeSlide.headline}
-              </p>
-
-              <div className="relative w-52 h-52 border-[6px] border-[#403E4B] bg-[#f3f4f6] overflow-hidden">
-                {activeSlide.profile.image ? (
-                  <Image
-                    key={activeSlide.profile.image}
-                    src={activeSlide.profile.image}
-                    alt={activeSlide.profile.name}
-                    fill
-                    sizes="220px"
-                    unoptimized
-                    className="object-cover object-top"
-                  />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#2CC4D1]/15 via-white to-[#FA425A]/15">
-                    <span className="font-pixel text-3xl text-[#403E4B]">
-                      {getMemberInitials(activeSlide.profile.name)}
-                    </span>
-                  </div>
+              {/* Mobile Header */}
+              <div className="flex items-center justify-center gap-1.5 mb-3">
+                {!activeSlide.isFounderSlide && (
+                  <span className="relative w-5 h-5 shrink-0">
+                    <Image
+                      src={activeSlide.headerIcon}
+                      alt=""
+                      fill
+                      sizes="20px"
+                      unoptimized
+                      className="object-contain pixelated"
+                    />
+                  </span>
+                )}
+                <p className="font-pixel text-xs uppercase text-[#FA425A] tracking-wide leading-tight">
+                  {activeSlide.headerTitle}
+                </p>
+                {!activeSlide.isFounderSlide && (
+                  <span className="relative w-5 h-5 shrink-0 -scale-x-100">
+                    <Image
+                      src={activeSlide.headerIcon}
+                      alt=""
+                      fill
+                      sizes="20px"
+                      unoptimized
+                      className="object-contain pixelated"
+                    />
+                  </span>
                 )}
               </div>
 
-              <h4 className="mt-3 font-pixel text-xl uppercase tracking-wide">
-                <span className="text-[#2CC4D1]">{firstNameLetters}</span>{" "}
-                <span className="text-[#46A4B0]">{lastNameLetters}</span>
-              </h4>
-
-              <p className="mt-1 font-pixel text-[10px] text-[#403E4B]/75 uppercase">
-                {activeSlide.subcommitteeTitle} ({activeSlide.years.join(" / ")})
-              </p>
-
-              {activeSlide.profile.linkedin && (
-                <a
-                  href={activeSlide.profile.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#403E4B] hover:bg-[#0A66C2] text-white font-pixel text-[10px] transition-colors"
+              {activeSlide.isFounderSlide && founderMember ? (
+                /* Mobile Founder Solo Card */
+                <>
+                  <div className="relative w-48 h-48 border-[6px] border-[#403E4B] bg-[#f3f4f6] overflow-hidden">
+                    {founderMember.profile.image ? (
+                      <Image
+                        key={founderMember.profile.image}
+                        src={founderMember.profile.image}
+                        alt={founderMember.profile.name}
+                        fill
+                        sizes="200px"
+                        unoptimized
+                        className="object-cover object-top"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#2CC4D1]/15 via-white to-[#FA425A]/15">
+                        <span className="font-pixel text-3xl text-[#403E4B]">
+                          {getMemberInitials(founderMember.profile.name)}
+                        </span>
+                      </div>
+                    )}
+                  </div>
+                  <h4 className="mt-3 font-pixel text-xl uppercase tracking-wide">
+                    <span className="text-[#2CC4D1]">{founderFirst}</span>{" "}
+                    <span className="text-[#46A4B0]">{founderLast}</span>
+                  </h4>
+                  <p className="mt-0.5 font-pixel text-[10px] text-[#403E4B]/75 uppercase">
+                    FOUNDER OF NUCPA ({founderMember.years.join(" / ")})
+                  </p>
+                  {founderMember.profile.linkedin && (
+                    <a
+                      href={founderMember.profile.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#403E4B] hover:bg-[#0A66C2] text-white font-pixel text-[10px] transition-colors"
+                    >
+                      <LinkedInIcon className="w-3.5 h-3.5" />
+                      LINKEDIN
+                    </a>
+                  )}
+                </>
+              ) : (
+                /* Mobile 2-Column (or Single Centered) Organizer Cards */
+                <div
+                  className={cn(
+                    "w-full grid gap-3",
+                    activeSlide.members.length === 2
+                      ? "grid-cols-2"
+                      : "grid-cols-1 max-w-[190px] mx-auto"
+                  )}
                 >
-                  <LinkedInIcon className="w-3.5 h-3.5" />
-                  LINKEDIN
-                </a>
+                  {activeSlide.members.map((member) => (
+                    <div
+                      key={member.key}
+                      className="flex flex-col items-center text-center min-w-0"
+                    >
+                      <div className="relative w-full aspect-square border-[5px] border-[#403E4B] bg-[#f3f4f6] overflow-hidden">
+                        {member.profile.image ? (
+                          <Image
+                            key={member.profile.image}
+                            src={member.profile.image}
+                            alt={member.profile.name}
+                            fill
+                            sizes="160px"
+                            unoptimized
+                            className="object-cover object-top"
+                          />
+                        ) : (
+                          <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#2CC4D1]/15 via-white to-[#FA425A]/15">
+                            <span className="font-pixel text-2xl text-[#403E4B]">
+                              {getMemberInitials(member.profile.name)}
+                            </span>
+                          </div>
+                        )}
+                        {member.profile.linkedin && (
+                          <a
+                            href={member.profile.linkedin}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`${member.profile.name} on LinkedIn`}
+                            className="absolute bottom-1 right-1 z-10 inline-flex items-center justify-center w-6 h-6 rounded bg-[#403E4B]/90 hover:bg-[#0A66C2] text-white transition-colors"
+                          >
+                            <LinkedInIcon className="w-3.5 h-3.5" />
+                          </a>
+                        )}
+                      </div>
+                      <h4 className="mt-2 font-pixel text-xs uppercase text-[#46A4B0] leading-tight line-clamp-2">
+                        {member.profile.name}
+                      </h4>
+                      <p className="mt-0.5 text-[10px] font-semibold uppercase text-[#403E4B] leading-tight line-clamp-2">
+                        {member.roleLabel}
+                      </p>
+                    </div>
+                  ))}
+                </div>
               )}
 
               {slides.length > 1 && (
@@ -688,15 +945,15 @@ export default function TeamSwitch() {
         </div>
 
         {/* Quick-Jump Member Pills */}
-        {slides.length > 1 && (
+        {memberSlideEntries.length > 1 && (
           <div className="flex flex-wrap items-center justify-center gap-1.5 max-w-3xl">
-            {slides.map((slide, idx) => {
-              const isCurrent = idx === safeIndex;
+            {memberSlideEntries.map(({ member, slideIdx }) => {
+              const isCurrent = slideIdx === safeIndex;
               return (
                 <button
-                  key={slide.key}
+                  key={member.key}
                   type="button"
-                  onClick={() => setMemberIndex(idx)}
+                  onClick={() => setSlideIndex(slideIdx)}
                   aria-current={isCurrent ? "true" : undefined}
                   className={cn(
                     "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium transition-all cursor-pointer border",
@@ -706,9 +963,9 @@ export default function TeamSwitch() {
                   )}
                 >
                   <span className="relative w-5 h-5 rounded-full overflow-hidden shrink-0 bg-[#403E4B]/10 flex items-center justify-center text-[9px] font-bold">
-                    {slide.profile.image ? (
+                    {member.profile.image ? (
                       <Image
-                        src={slide.profile.image}
+                        src={member.profile.image}
                         alt=""
                         fill
                         sizes="20px"
@@ -716,10 +973,10 @@ export default function TeamSwitch() {
                         className="object-cover object-top"
                       />
                     ) : (
-                      getMemberInitials(slide.profile.name)
+                      getMemberInitials(member.profile.name)
                     )}
                   </span>
-                  <span>{slide.profile.name}</span>
+                  <span>{member.profile.name}</span>
                 </button>
               );
             })}

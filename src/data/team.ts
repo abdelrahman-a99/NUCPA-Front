@@ -14,6 +14,10 @@ export interface TeamRoleEntry {
   years: readonly TeamYear[];
   /** Optional year-specific role overrides when filtering by a single year */
   roleByYear?: Partial<Record<TeamYear, string>>;
+  /** Founder flag: renders alone as a dedicated solo showcase slide */
+  isFounder?: boolean;
+  /** Explicit solo-slide override */
+  solo?: boolean;
 }
 
 export interface TeamSubcommittee {
@@ -216,6 +220,8 @@ export const FOUNDER: TeamRoleEntry = {
   personId: "doaa-mahdy",
   role: "Founder of NUCPA",
   years: ["2025", "2026"],
+  isFounder: true,
+  solo: true,
 };
 
 export const COMMUNITY_LEADERS: readonly TeamRoleEntry[] = [
@@ -233,11 +239,6 @@ export const COMMUNITY_LEADERS: readonly TeamRoleEntry[] = [
     personId: "mazen-ahmed",
     role: "ICPC NU Community Vice-President (Spring 2026)",
     years: ["2026"],
-  },
-  {
-    personId: "doaa-mahdy",
-    role: "ICPC NU Community President",
-    years: ["2025"],
   },
   {
     personId: "zaynab-essam",
