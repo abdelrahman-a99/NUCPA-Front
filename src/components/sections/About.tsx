@@ -7,42 +7,46 @@ import TeamSwitch from "@/components/sections/TeamSwitch";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/cn";
 import {
-  STATS,
-  ABOUT_GALLERY_YEARS,
+  STATS_BY_YEAR,
+  ABOUT_TABS,
   ABOUT_GALLERY_BY_YEAR,
-  type AboutGalleryYear,
+  type AboutTabKey,
   SPONSORS,
 } from "@/data/content";
 
 export default function About() {
-  const [selectedYear, setSelectedYear] = useState<AboutGalleryYear>("2026");
+  const [selectedTab, setSelectedTab] = useState<AboutTabKey>("2026");
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
-  const gallery = ABOUT_GALLERY_BY_YEAR[selectedYear];
-  const safeSlide = currentSlide % gallery.length;
-  const prevIdx = (safeSlide - 1 + gallery.length) % gallery.length;
-  const nextIdx = (safeSlide + 1) % gallery.length;
+  const isComingSoon = selectedTab === "coming-soon";
+  const gallery = isComingSoon ? [] : ABOUT_GALLERY_BY_YEAR[selectedTab];
+  const activeStats = isComingSoon ? null : STATS_BY_YEAR[selectedTab];
+  const safeSlide = gallery.length > 0 ? currentSlide % gallery.length : 0;
+  const prevIdx = gallery.length > 0 ? (safeSlide - 1 + gallery.length) % gallery.length : 0;
+  const nextIdx = gallery.length > 0 ? (safeSlide + 1) % gallery.length : 0;
 
   // Auto-play slider (resets full 4s timer after every manual change and pauses on hover)
   useEffect(() => {
-    if (isPaused) return;
+    if (isPaused || isComingSoon || gallery.length === 0) return;
     const timer = setTimeout(() => {
       setCurrentSlide((prev) => (prev + 1) % gallery.length);
     }, 4000);
     return () => clearTimeout(timer);
-  }, [selectedYear, safeSlide, gallery.length, isPaused]);
+  }, [selectedTab, isComingSoon, safeSlide, gallery.length, isPaused]);
 
-  const handleYearChange = (year: AboutGalleryYear) => {
-    setSelectedYear(year);
+  const handleTabChange = (tab: AboutTabKey) => {
+    setSelectedTab(tab);
     setCurrentSlide(0);
   };
 
   const nextSlide = () => {
+    if (gallery.length === 0) return;
     setCurrentSlide((prev) => (prev + 1) % gallery.length);
   };
 
   const prevSlide = () => {
+    if (gallery.length === 0) return;
     setCurrentSlide(
       (prev) => (prev - 1 + gallery.length) % gallery.length
     );
@@ -58,18 +62,18 @@ export default function About() {
 
         <div
           role="tablist"
-          aria-label="NUCPA Gallery Year"
+          aria-label="NUCPA Edition"
           className="mt-4 flex flex-wrap items-center justify-center gap-4 sm:gap-8"
         >
-          {ABOUT_GALLERY_YEARS.map((year) => {
-            const isActive = selectedYear === year;
+          {ABOUT_TABS.map((tab) => {
+            const isActive = selectedTab === tab.key;
             return (
               <button
-                key={year}
+                key={tab.key}
                 type="button"
                 role="tab"
                 aria-selected={isActive}
-                onClick={() => handleYearChange(year)}
+                onClick={() => handleTabChange(tab.key)}
                 className={cn(
                   "px-8 py-1.5 rounded-full font-semibold text-sm sm:text-[16px] tracking-wide transition-all duration-200 cursor-pointer",
                   isActive
@@ -77,105 +81,133 @@ export default function About() {
                     : "bg-transparent text-ink hover:bg-red/10 hover:text-red"
                 )}
               >
-                {year}
+                {tab.label}
               </button>
             );
           })}
         </div>
 
         <div className="mt-4 grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
-          {/* Gallery Slider */}
+          {/* Gallery Slider or Coming Soon Teaser */}
           <div
             className="lg:col-span-2"
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
           >
-            <div className="relative px-8 sm:px-12">
-              <button
-                type="button"
-                onClick={prevSlide}
-                aria-label="Previous Slide"
-                className="absolute left-0 sm:left-2 top-1/2 -translate-y-1/2 text-ink hover:text-teal transition z-10"
-              >
-                <ChevronLeft size={32} className="sm:w-10 sm:h-10" strokeWidth={3} />
-              </button>
+            {isComingSoon ? (
+              <div className="px-4 sm:px-12">
+                <div className="relative bg-white border-2 border-dashed border-teal/40 rounded-xl2 shadow-soft overflow-hidden aspect-video flex flex-col items-center justify-center text-center p-6 sm:p-10">
+                  <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(56,177,192,.10),rgba(255,77,92,.08))]" />
+                  <div className="relative z-10 flex flex-col items-center gap-4 max-w-md">
+                    <span className="inline-flex items-center px-4 py-1 rounded-full bg-red/10 border border-red/30 font-pixel text-xs sm:text-sm text-red tracking-wider">
+                      NUCPA 2027
+                    </span>
+                    <h3 className="font-pixel text-2xl sm:text-4xl text-ink tracking-wide">
+                      COMING SOON
+                    </h3>
+                    <p className="text-sm sm:text-base text-muted font-medium leading-relaxed">
+                      NUCPA 2027 highlights, gallery moments, and official edition stats will be revealed right here after the competition.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <>
+                <div className="relative px-8 sm:px-12">
+                  <button
+                    type="button"
+                    onClick={prevSlide}
+                    aria-label="Previous Slide"
+                    className="absolute left-0 sm:left-2 top-1/2 -translate-y-1/2 text-ink hover:text-teal transition z-10"
+                  >
+                    <ChevronLeft size={32} className="sm:w-10 sm:h-10" strokeWidth={3} />
+                  </button>
 
-              <div className="relative bg-white border border-line rounded-xl2 shadow-soft overflow-hidden group aspect-video">
-                <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(56,177,192,.08),rgba(255,77,92,.05))]" />
+                  <div className="relative bg-white border border-line rounded-xl2 shadow-soft overflow-hidden group aspect-video">
+                    <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(56,177,192,.08),rgba(255,77,92,.05))]" />
 
-                <div className="relative w-full h-full">
+                    <div className="relative w-full h-full">
+                      {gallery.map((src, index) => {
+                        const isCurrent = index === safeSlide;
+                        const isAdjacent = index === prevIdx || index === nextIdx;
+                        if (!isCurrent && !isAdjacent) return null;
+
+                        return (
+                          <Image
+                            key={`${selectedTab}-${src}`}
+                            src={src}
+                            alt={`NUCPA ${selectedTab} Gallery Image ${index + 1}`}
+                            fill
+                            sizes="(max-width: 1024px) 100vw, 66vw"
+                            unoptimized={src.endsWith(".webp")}
+                            priority={isCurrent}
+                            className={cn(
+                              "object-cover transition-opacity duration-500",
+                              isCurrent ? "opacity-100 z-[2]" : "opacity-0 z-[1] pointer-events-none"
+                            )}
+                          />
+                        );
+                      })}
+                    </div>
+
+                    <div className="absolute bottom-3 right-3 z-10 rounded-full bg-ink/70 px-3 py-1 text-xs font-semibold text-white backdrop-blur-sm">
+                      {safeSlide + 1} / {gallery.length}
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={nextSlide}
+                    aria-label="Next Slide"
+                    className="absolute right-0 sm:right-2 top-1/2 -translate-y-1/2 text-ink hover:text-teal transition z-10"
+                  >
+                    <ChevronRight size={32} className="sm:w-10 sm:h-10" strokeWidth={3} />
+                  </button>
+                </div>
+
+                {/* Slide Indicator Dots */}
+                <div className="mt-3 flex items-center justify-center gap-1.5">
                   {gallery.map((src, index) => {
-                    const isCurrent = index === safeSlide;
-                    const isAdjacent = index === prevIdx || index === nextIdx;
-                    if (!isCurrent && !isAdjacent) return null;
-
+                    const isActive = index === safeSlide;
                     return (
-                      <Image
-                        key={`${selectedYear}-${src}`}
-                        src={src}
-                        alt={`NUCPA ${selectedYear} Gallery Image ${index + 1}`}
-                        fill
-                        sizes="(max-width: 1024px) 100vw, 66vw"
-                        unoptimized={src.endsWith(".webp")}
-                        priority={isCurrent}
+                      <button
+                        key={`dot-${selectedTab}-${src}`}
+                        type="button"
+                        onClick={() => setCurrentSlide(index)}
+                        aria-label={`Go to photo ${index + 1} of ${gallery.length}`}
+                        aria-current={isActive ? "true" : undefined}
                         className={cn(
-                          "object-cover transition-opacity duration-500",
-                          isCurrent ? "opacity-100 z-[2]" : "opacity-0 z-[1] pointer-events-none"
+                          "h-2 rounded-full transition-all duration-200",
+                          isActive
+                            ? "w-6 bg-red"
+                            : "w-2 bg-ink/25 hover:bg-teal"
                         )}
                       />
                     );
                   })}
                 </div>
-
-                <div className="absolute bottom-3 right-3 z-10 rounded-full bg-ink/70 px-3 py-1 text-xs font-semibold text-white backdrop-blur-sm">
-                  {safeSlide + 1} / {gallery.length}
-                </div>
-              </div>
-
-              <button
-                type="button"
-                onClick={nextSlide}
-                aria-label="Next Slide"
-                className="absolute right-0 sm:right-2 top-1/2 -translate-y-1/2 text-ink hover:text-teal transition z-10"
-              >
-                <ChevronRight size={32} className="sm:w-10 sm:h-10" strokeWidth={3} />
-              </button>
-            </div>
-
-            {/* Slide Indicator Dots */}
-            <div className="mt-3 flex items-center justify-center gap-1.5">
-              {gallery.map((src, index) => {
-                const isActive = index === safeSlide;
-                return (
-                  <button
-                    key={`dot-${selectedYear}-${src}`}
-                    type="button"
-                    onClick={() => setCurrentSlide(index)}
-                    aria-label={`Go to photo ${index + 1} of ${gallery.length}`}
-                    aria-current={isActive ? "true" : undefined}
-                    className={cn(
-                      "h-2 rounded-full transition-all duration-200",
-                      isActive
-                        ? "w-6 bg-red"
-                        : "w-2 bg-ink/25 hover:bg-teal"
-                    )}
-                  />
-                );
-              })}
-            </div>
+              </>
+            )}
           </div>
 
           {/* Stats */}
           <div className="pl-0 lg:pl-8 mx-auto">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 lg:space-y-12">
-              {STATS.map((s) => (
-                <div key={s.label} className="flex items-center lg:justify-start gap-4 sm:gap-6 group bg-white/40 p-4 rounded-2xl border border-line/20 lg:bg-transparent lg:p-0 lg:border-none">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 lg:space-y-12 gap-4 lg:gap-0">
+              {(activeStats ?? STATS_BY_YEAR["2026"]).map((s) => (
+                <div
+                  key={s.label}
+                  className={cn(
+                    "flex items-center lg:justify-start gap-4 sm:gap-6 group bg-white/40 p-4 rounded-2xl border border-line/20 lg:bg-transparent lg:p-0 lg:border-none",
+                    isComingSoon && "opacity-65"
+                  )}
+                >
                   <div className="text-teal transition-transform group-hover:scale-110 duration-300 shrink-0">
                     <s.Icon className={`${s.iconClass} w-8 h-8 sm:w-8 sm:h-8 md:w-16 md:h-16`} strokeWidth={2.5} />
                   </div>
                   <div>
                     <div className="font-pixel text-md sm:text-2xl text-teal">
-                      {s.value} <span className="text-teal">{s.label}</span>
+                      {isComingSoon ? "TBA" : s.value}{" "}
+                      <span className="text-teal">{s.label}</span>
                     </div>
                   </div>
                 </div>

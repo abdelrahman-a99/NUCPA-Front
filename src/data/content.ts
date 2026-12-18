@@ -1,10 +1,29 @@
 import { Users, User, HeartHandshake } from "lucide-react";
 
-export const STATS = [
-  { label: "First Stage", value: "800+", Icon: Users, iconClass: "w-16 h-16" },
-  { label: "Finalist", value: "260+", Icon: User, iconClass: "w-16 h-16" },
-  { label: "Volunteers", value: "100+", Icon: HeartHandshake, iconClass: "w-16 h-16" },
+export const ABOUT_GALLERY_YEARS = ["2025", "2026"] as const;
+export type AboutGalleryYear = (typeof ABOUT_GALLERY_YEARS)[number];
+
+export const ABOUT_TABS = [
+  { key: "2025", label: "2025" },
+  { key: "2026", label: "2026" },
+  { key: "coming-soon", label: "Coming Soon" },
 ] as const;
+export type AboutTabKey = (typeof ABOUT_TABS)[number]["key"];
+
+export const STATS_BY_YEAR = {
+  "2025": [
+    { label: "First Stage", value: "800+", Icon: Users, iconClass: "w-16 h-16" },
+    { label: "Finalist", value: "260+", Icon: User, iconClass: "w-16 h-16" },
+    { label: "Volunteers", value: "100+", Icon: HeartHandshake, iconClass: "w-16 h-16" },
+  ],
+  "2026": [
+    { label: "First Stage", value: "1300+", Icon: Users, iconClass: "w-16 h-16" },
+    { label: "Finalists", value: "360+", Icon: User, iconClass: "w-16 h-16" },
+    { label: "Volunteers", value: "100+", Icon: HeartHandshake, iconClass: "w-16 h-16" },
+  ],
+} as const;
+
+export const STATS = STATS_BY_YEAR["2025"];
 
 export const CARDS = [
   {
@@ -189,9 +208,6 @@ export const PRIZES = {
     },
   ],
 } as const;
-
-export const ABOUT_GALLERY_YEARS = ["2025", "2026"] as const;
-export type AboutGalleryYear = (typeof ABOUT_GALLERY_YEARS)[number];
 
 export const ABOUT_GALLERY_BY_YEAR: Record<AboutGalleryYear, readonly string[]> = {
   "2025": [
