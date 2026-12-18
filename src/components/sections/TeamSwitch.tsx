@@ -328,15 +328,6 @@ export default function TeamSwitch() {
   const safeIndex = slides.length > 0 ? slideIndex % slides.length : 0;
   const activeSlide = slides[safeIndex] ?? null;
 
-  // Map every member in the current view to their slide index (for quick-jump pills)
-  const memberSlideEntries = useMemo(
-    () =>
-      slides.flatMap((slide, sIdx) =>
-        slide.members.map((member) => ({ member, slideIdx: sIdx }))
-      ),
-    [slides]
-  );
-
   const handleCategoryChange = useCallback((nextCategory: SwitchCategoryId) => {
     setCategoryId(nextCategory);
     setSubcommitteeId("all");
@@ -510,7 +501,7 @@ export default function TeamSwitch() {
                     </span>
                     <p
                       title={activeSlide.headerTitle}
-                      className="font-pixel uppercase text-[#FA425A] text-center leading-none whitespace-nowrap text-[clamp(0.6rem,1.4vw,1.25rem)] tracking-wide"
+                      className="font-pixel uppercase text-[#FA425A] text-center leading-none whitespace-nowrap truncate min-w-0 text-[clamp(0.55rem,1.28vw,1.15rem)] tracking-wide"
                     >
                       {activeSlide.headerTitle}
                     </p>
@@ -860,7 +851,7 @@ export default function TeamSwitch() {
         </div>
       </div>
 
-      {/* ================= CATEGORY CARTRIDGES, FILTERS & QUICK-SELECT ROSTER ================= */}
+      {/* ================= CATEGORY CARTRIDGES & TEAM FILTERS ================= */}
       <div className="mt-6 mx-auto max-w-4xl flex flex-col items-center gap-3.5">
         {/* Pixel-Art Category Cartridges (using designer's 4 pixel icons) */}
         <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-4">
@@ -943,45 +934,6 @@ export default function TeamSwitch() {
             })}
           </div>
         </div>
-
-        {/* Quick-Jump Member Pills */}
-        {memberSlideEntries.length > 1 && (
-          <div className="flex flex-wrap items-center justify-center gap-1.5 max-w-3xl">
-            {memberSlideEntries.map(({ member, slideIdx }) => {
-              const isCurrent = slideIdx === safeIndex;
-              return (
-                <button
-                  key={member.key}
-                  type="button"
-                  onClick={() => setSlideIndex(slideIdx)}
-                  aria-current={isCurrent ? "true" : undefined}
-                  className={cn(
-                    "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium transition-all cursor-pointer border",
-                    isCurrent
-                      ? "bg-[#2CC4D1] text-white border-[#403E4B] shadow-sm font-semibold"
-                      : "bg-white/75 text-ink/85 border-line/80 hover:bg-white hover:border-[#2CC4D1]"
-                  )}
-                >
-                  <span className="relative w-5 h-5 rounded-full overflow-hidden shrink-0 bg-[#403E4B]/10 flex items-center justify-center text-[9px] font-bold">
-                    {member.profile.image ? (
-                      <Image
-                        src={member.profile.image}
-                        alt=""
-                        fill
-                        sizes="20px"
-                        unoptimized
-                        className="object-cover object-top"
-                      />
-                    ) : (
-                      getMemberInitials(member.profile.name)
-                    )}
-                  </span>
-                  <span>{member.profile.name}</span>
-                </button>
-              );
-            })}
-          </div>
-        )}
       </div>
     </div>
   );

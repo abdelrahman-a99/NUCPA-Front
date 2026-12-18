@@ -322,7 +322,7 @@ export const TEAM_DIVISIONS: readonly TeamDivision[] = [
       },
       {
         id: "website",
-        title: "Website Team",
+        title: "Web Engineering Team",
         members: [
           {
             personId: "omar-el-hossiny",
