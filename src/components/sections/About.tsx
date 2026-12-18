@@ -193,16 +193,17 @@ export default function About() {
 
           <div className="relative w-full pb-2 [mask-image:linear-gradient(to_right,transparent,black_15%,black_85%,transparent)]">
             <div className="flex w-max animate-scroll gap-4 sm:gap-6">
-              {[...SPONSORS, ...SPONSORS].map((src, i) => (
+              {[...SPONSORS, ...SPONSORS].map((sponsor, i) => (
                 <div
-                  key={i}
+                  key={`${sponsor.src}-${i}`}
                   className="h-24 sm:h-40 w-40 sm:w-64 shrink-0 bg-transparent flex items-center justify-center p-4 sm:p-8"
                 >
                   <div className="relative w-full h-full">
                     <Image
-                      src={src}
-                      alt="Sponsor Logo"
+                      src={sponsor.src}
+                      alt={sponsor.alt}
                       fill
+                      sizes="(max-width: 640px) 160px, 256px"
                       className="object-contain"
                     />
                   </div>

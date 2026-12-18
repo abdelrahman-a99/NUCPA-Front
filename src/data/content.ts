@@ -228,13 +228,19 @@ export const ABOUT_GALLERY_BY_YEAR: Record<AboutGalleryYear, readonly string[]> 
 
 export const ABOUT_GALLERY = ABOUT_GALLERY_BY_YEAR["2025"];
 
-export const SPONSORS = [
-  "/assets/sponsors/hayat.png",
-  "/assets/sponsors/iecc-nucpa-partner.png",
-  "/assets/sponsors/infinity-code.png",
-  "/assets/sponsors/kimit-academy.png",
-  "/assets/sponsors/lapboost.png",
-  "/assets/sponsors/manara.png",
-  "/assets/sponsors/oat-choco.png",
-  "/assets/sponsors/yes.png",
+export interface SponsorItem {
+  src: string;
+  alt: string;
+}
+
+export const SPONSORS: readonly SponsorItem[] = [
+  { src: "/assets/sponsors/qnb-bebasata.png", alt: "QNB bebasata" },
+  { src: "/assets/sponsors/hayat.png", alt: "Hayat" },
+  { src: "/assets/sponsors/iecc-nucpa-partner.png", alt: "IECC NUCPA Partner" },
+  { src: "/assets/sponsors/infinity-code.png", alt: "Infinity Code" },
+  { src: "/assets/sponsors/kimit-academy.png", alt: "Kimit Academy" },
+  { src: "/assets/sponsors/lapboost.png", alt: "Lapboost" },
+  { src: "/assets/sponsors/manara.png", alt: "Manara" },
+  { src: "/assets/sponsors/oat-choco.png", alt: "Oat Choco" },
+  { src: "/assets/sponsors/yes.png", alt: "YES!" },
 ];
