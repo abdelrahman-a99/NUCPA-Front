@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { memo, useState, useEffect } from "react";
 import Image from "next/image";
 import SectionHeader from "@/components/ui/SectionHeader";
 import TeamSwitch from "@/components/sections/TeamSwitch";
@@ -220,31 +220,47 @@ export default function About() {
         <TeamSwitch />
 
         {/* Sponsors */}
-        <div className="mt-14 overflow-hidden">
-          <h3 className="text-center font-pixel text-2xl sm:text-4xl mb-8">OUR SPONSORS</h3>
+        <SponsorsMarquee />
+      </div>
+    </section>
+  );
+}
 
-          <div className="relative w-full pb-2 [mask-image:linear-gradient(to_right,transparent,black_15%,black_85%,transparent)]">
-            <div className="flex w-max animate-scroll gap-4 sm:gap-6">
-              {[...SPONSORS, ...SPONSORS].map((sponsor, i) => (
+const SponsorsMarquee = memo(function SponsorsMarquee() {
+  return (
+    <div className="mt-14 overflow-hidden">
+      <h3 className="text-center font-pixel text-2xl sm:text-4xl mb-8">OUR SPONSORS</h3>
+
+      <div className="relative w-full pb-2 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_15%,black_85%,transparent)]">
+        <div className="flex w-max animate-scroll will-change-transform hover:[animation-play-state:paused]">
+          {[0, 1].map((trackIdx) => (
+            <div
+              key={trackIdx}
+              aria-hidden={trackIdx === 1 || undefined}
+              className="flex shrink-0 items-center gap-4 sm:gap-6 pr-4 sm:pr-6"
+            >
+              {SPONSORS.map((sponsor) => (
                 <div
-                  key={`${sponsor.src}-${i}`}
+                  key={`${trackIdx}-${sponsor.src}`}
                   className="h-24 sm:h-40 w-40 sm:w-64 shrink-0 bg-transparent flex items-center justify-center p-4 sm:p-8"
                 >
                   <div className="relative w-full h-full">
                     <Image
                       src={sponsor.src}
-                      alt={sponsor.alt}
+                      alt={trackIdx === 0 ? sponsor.alt : ""}
                       fill
                       sizes="(max-width: 640px) 160px, 256px"
+                      loading="eager"
+                      unoptimized
                       className="object-contain"
                     />
                   </div>
                 </div>
               ))}
             </div>
-          </div>
+          ))}
         </div>
       </div>
-    </section>
+    </div>
   );
-}
+});
