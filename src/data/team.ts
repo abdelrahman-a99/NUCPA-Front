@@ -109,6 +109,7 @@ export const TEAM_PROFILES: Record<string, PersonProfile> = {
   "mohanad-ashraf": {
     id: "mohanad-ashraf",
     name: "Mohanad Ashraf",
+    image: "/assets/team/mohanad-ashraf.webp",
     linkedin: "https://www.linkedin.com/in/mohanad-ashraf-06090a25b/",
   },
   "omar-el-hossiny": {
