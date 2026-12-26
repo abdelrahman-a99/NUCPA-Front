@@ -261,11 +261,11 @@ export default function MemberForm({
           onBlur={() => onBlurField("birth_date")}
           disabled={isApproved}
           className={`input-modern cursor-text ${restrictedClass}`}
-          min="2001-02-01"
+          min="2001-01-01"
           max="2015-02-01"
         />
         <p className="mt-1 text-[10px] text-muted font-medium italic">
-          Age range: 12–25 (Born Feb 2001 – Feb 2015)
+          Age range: 12–25 (Born Jan 2001 – Feb 2015)
         </p>
       </Field>
 
