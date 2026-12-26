@@ -40,6 +40,7 @@ async function forward(req: Request, method: string, id: string) {
     const makeRequest = async (accessToken?: string) => {
         const headers = new Headers();
         if (accessToken) headers.set("Authorization", `Bearer ${accessToken}`);
+        if (useAdmin) headers.set("X-Admin-Access", "true");
         return fetch(url, { method, headers });
     };
 
