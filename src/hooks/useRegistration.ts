@@ -494,6 +494,7 @@ export function useRegistration() {
       fd.append("data_sharing_consent", dataSharingConsent.toString());
 
       const membersJson = members.map((m) => ({
+        ...(m.id ? { id: m.id } : {}),
         name: m.name.trim(),
         nationality: m.nationality.trim() || "EG",
         email: m.email.trim(),
@@ -640,7 +641,9 @@ export function useRegistration() {
   function startEditing() {
     if (!team) return;
     setTeamName(team.team_name);
-    setMembers(team.members.map(m => ({
+    const orderedMembers = [...team.members].sort((a, b) => a.id - b.id);
+    setMembers(orderedMembers.map(m => ({
+      id: m.id,
       name: m.name, nationality: m.nationality, email: m.email, phone_number: m.phone_number,
       university: m.university, major: m.major || "", year_of_study: m.year_of_study || "FRESHMAN",
       university_other: m.university_other || "", national_id: m.national_id, birth_date: m.birth_date || "",

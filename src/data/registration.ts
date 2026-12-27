@@ -140,6 +140,7 @@ export const MAJOR_CHOICES = [
 ];
 
 export type MemberDraft = {
+  id?: number;
   name: string;
   nationality: string;
   email: string;
